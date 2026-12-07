@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en" data-concept="canvas" data-scene="3body">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Elodin Foundry — UI Direction Previews</title>
+  <link rel="stylesheet" href="./concepts.css">
+</head>
+<body>
+  <!-- Studio Concept Switcher (Press H to hide for pure fullscreen review) -->
+  <nav class="studio-bar" id="studio-bar" aria-label="Design concept selector">
+    <div class="studio-bar-left">
+      <span class="studio-eyebrow">DESIGN REVIEW</span>
+      <div class="studio-segmented" role="tablist" aria-label="UI concept options">
+        <button type="button" role="tab" class="studio-tab is-active" data-set-concept="canvas" aria-selected="true">
+          <span class="studio-key">A</span> Canvas <span class="studio-sub">Codex / Linear</span>
+        </button>
+        <button type="button" role="tab" class="studio-tab" data-set-concept="lattice" aria-selected="false">
+          <span class="studio-key">B</span> Lattice <span class="studio-sub">Anduril × Elodin Native</span>
+        </button>
+        <button type="button" role="tab" class="studio-tab" data-set-concept="foundry" aria-selected="false">
+          <span class="studio-key">C</span> Foundry <span class="studio-sub">Palantir AIP × Cursor</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="studio-bar-right">
+      <div class="studio-segmented studio-segmented-sm" role="group" aria-label="Preview scenario">
+        <button type="button" class="studio-pill is-active" data-set-scene="3body">3-Body Session</button>
+        <button type="button" class="studio-pill" data-set-scene="leo">LEO Verified Run</button>
+        <button type="button" class="studio-pill" data-set-scene="empty">First-Time Empty</button>
+      </div>
+      <button type="button" class="studio-hide-btn" id="btn-toggle-studio" title="Hide review bar (H)">Hide bar</button>
+    </div>
+  </nav>
+
+  <button type="button" class="studio-restore-btn" id="btn-restore-studio" hidden>Show Design Bar (H)</button>
+
+  <!-- Main Prototype Host -->
+  <div class="prototype-host" id="prototype-host">
+    <!-- ==================== TOP HEADER (adapts per concept) ==================== -->
+    <header class="app-header" id="app-header">
+      <div class="header-left">
+        <button type="button" class="icon-btn" id="btn-drawer-toggle" title="Toggle workspace history & files" aria-label="Toggle workspace drawer">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="1.5" y="2.5" width="13" height="11" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="5.5" y1="2.5" x2="5.5" y2="13.5" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </button>
+
+        <div class="brand-lockup">
+          <span class="brand-glyph" aria-hidden="true"></span>
+          <span class="brand-title" id="brand-title">Elodin Foundry</span>
+        </div>
+
+        <span class="header-sep" aria-hidden="true">/</span>
+
+        <button type="button" class="ws-picker" id="ws-picker" title="Switch workspace">
+          <span id="ws-name">three_body_demo</span>
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <span class="header-run-chip mono" id="header-run-chip">figure_eight_3body_71ae72</span>
+      </div>
+
+      <!-- Center telemetry strip (Lattice) or mode bar (Foundry) -->
+      <div class="header-center" id="header-center"></div>
+
+      <div class="header-right">
+        <button type="button" class="ledger-trigger mono" id="btn-ledger-pop" title="View session spend & runtime health">
+          <span class="status-dot is-ok"></span>
+          <span id="header-health-text">Ready</span>
+          <span class="ledger-sep">·</span>
+          <span id="header-spend-text">$5.18 / $40</span>
+        </button>
+
+        <button type="button" class="btn-native" id="btn-open-native">
+          <span>Open in Elodin</span>
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== WORKSPACE BODY ==================== -->
+    <div class="app-body" id="app-body">
+      <!-- Slim Activity Icon Rail (Shown in Lattice & Foundry) -->
+      <aside class="activity-rail" id="activity-rail" aria-label="Workspace tools">
+        <button type="button" class="rail-icon is-active" data-drawer="threads" title="Conversations">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2.5 3.5h11v7.5H6.5L3.5 13.5V11H2.5V3.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button type="button" class="rail-icon" data-drawer="runs" title="Simulation Runs">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M6.8 5.6L10.8 8L6.8 10.4V5.6Z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button type="button" class="rail-icon" data-drawer="files" title="Workspace Files">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11V3.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button type="button" class="rail-icon" data-drawer="checkpoints" title="Checkpoints">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 8a4.5 4.5 0 1 1 1.3 3.2M3.5 4.5V8H7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="rail-spacer"></div>
+        <button type="button" class="rail-icon" data-drawer="knowledge" title="Elodin v0.21.1 Docs & Skills">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 2.5h7.5L13 5v8.5H3V2.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <line x1="5.5" y1="7" x2="10.5" y2="7" stroke="currentColor" stroke-width="1.1"/>
+            <line x1="5.5" y1="9.8" x2="9" y2="9.8" stroke="currentColor" stroke-width="1.1"/>
+          </svg>
+        </button>
+      </aside>
+
+      <!-- Collapsible Drawer (Threads / Runs / Files) -->
+      <aside class="nav-drawer" id="nav-drawer" hidden aria-label="Workspace navigator">
+        <div class="drawer-head">
+          <span class="drawer-title" id="drawer-title">Workspace</span>
+          <button type="button" class="icon-btn icon-btn-sm" id="btn-drawer-close" aria-label="Close drawer">×</button>
+        </div>
+        <div class="drawer-body" id="drawer-body"></div>
+      </aside>
+
+      <!-- ==================== SPLIT WORKSPACE ==================== -->
+      <div class="split-container" id="split-container">
+        <!-- LEFT CENTERPIECE: AGENTIC CHAT -->
+        <section class="chat-pane" id="chat-pane" aria-label="Conversation with Elodin Foundry">
+          <div class="chat-pane-head" id="chat-pane-head">
+            <div class="chat-head-meta">
+              <span class="chat-head-title" id="chat-head-title">Three-Body Figure-Eight Choreography</span>
+              <span class="chat-head-sub mono" id="chat-head-sub">3 turns · 1 verified run</span>
+            </div>
+            <button type="button" class="btn-subtle" id="btn-new-chat">+ New thread</button>
+          </div>
+
+          <!-- Empty First-Time Onboarding State (when scene === 'empty') -->
+          <div class="chat-empty" id="chat-empty" hidden>
+            <div class="empty-inner">
+              <div class="empty-mark" aria-hidden="true"></div>
+              <h1 class="empty-heading" id="empty-heading">What do you want to simulate?</h1>
+              <p class="empty-copy" id="empty-copy">
+                Describe a physical system, flight maneuver, orbit, or control loop in plain language. Elodin Foundry builds the simulation, runs it natively, plots telemetry, and independently verifies physics invariants.
+              </p>
+              <div class="starter-grid" id="starter-grid">
+                <button type="button" class="starter-card" data-load-scene="3body">
+                  <span class="starter-title">3-Body Figure-Eight Choreography</span>
+                  <span class="starter-desc">Simulate three equal masses on a Chenciner-Montgomery periodic orbit and check momentum conservation.</span>
+                </button>
+                <button type="button" class="starter-card" data-load-scene="leo">
+                  <span class="starter-title">500 km LEO Orbit &amp; Energy Audit</span>
+                  <span class="starter-desc">10 kg satellite at 51.6° inclination for one full period; verify eccentricity &lt; 0.01 and drift &lt; 0.1%.</span>
+                </button>
+                <button type="button" class="starter-card" data-load-scene="leo">
+                  <span class="starter-title">Quadrotor PID Altitude Step</span>
+                  <span class="starter-desc">1.5 kg drone climbing from 0 to 10 m with PID control; measure overshoot and settling time.</span>
+                </button>
+                <button type="button" class="starter-card" data-load-scene="3body">
+                  <span class="starter-title">Sounding Rocket Drag Sweep</span>
+                  <span class="starter-desc">Sweep Cd across [0.1, 0.3, 0.5, 0.8] and compare apogee sensitivity across runs.</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Conversational Thread -->
+          <div class="chat-scroll" id="chat-scroll">
+            <div class="chat-thread" id="chat-thread"></div>
+          </div>
+
+          <!-- Bottom Composer (ChatGPT / Codex / Cursor style) -->
+          <div class="composer-dock" id="composer-dock">
+            <div class="composer-box">
+              <!-- Context pills row (shown in Foundry & when items pinned) -->
+              <div class="composer-context" id="composer-context"></div>
+
+              <textarea
+                id="composer-input"
+                rows="2"
+                placeholder="Ask Elodin Foundry to modify physics, sweep parameters, add a controller, or explain telemetry..."
+                aria-label="Message Elodin Foundry"
+              ></textarea>
+
+              <div class="composer-footer">
+                <div class="composer-controls">
+                  <!-- Compact Model/Provider Trigger (replaces crowded topbar!) -->
+                  <div class="popover-anchor">
+                    <button type="button" class="composer-pill" id="btn-model-popover" aria-expanded="false">
+                      <span class="pill-dot"></span>
+                      <span class="mono" id="active-model-label">gpt-6-luna</span>
+                      <span class="pill-muted mono" id="active-cap-label">· $0.25</span>
+                      <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                        <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                      </svg>
+                    </button>
+
+                    <!-- Clean Popover for Provider / Model / Custom / Cap -->
+                    <div class="model-popover" id="model-popover" hidden>
+                      <div class="pop-head">Runtime Model &amp; Guardrails</div>
+                      <label class="pop-field">
+                        <span>Provider</span>
+                        <select id="pop-provider">
+                          <option value="openai" selected>OpenAI</option>
+                          <option value="gemini">Gemini</option>
+                          <option value="grok">Grok (xAI)</option>
+                          <option value="ollama">Ollama (Local)</option>
+                          <option value="vllm">vLLM</option>
+                        </select>
+                      </label>
+                      <label class="pop-field">
+                        <span>Model Preset</span>
+                        <select id="pop-model">
+                          <option value="gpt-6-luna" selected>gpt-6-luna ($0.10 / $0.50)</option>
+                          <option value="gpt-5.4-nano">gpt-5.4-nano ($0.20 / $1.25)</option>
+                          <option value="gpt-4.1-mini">gpt-4.1-mini ($0.40 / $1.60)</option>
+                          <option value="gpt-6-sol">gpt-6-sol ($2.00 / $10.00)</option>
+                          <option value="gpt-6-astra">gpt-6-astra (Frontier)</option>
+                        </select>
+                      </label>
+                      <label class="pop-field">
+                        <span>Custom Model ID</span>
+                        <input type="text" id="pop-custom" class="mono" placeholder="e.g. qwen3:14b or gemini-2.5-flash">
+                      </label>
+                      <label class="pop-field">
+                        <span>Per-Task Spending Cap (USD)</span>
+                        <input type="number" id="pop-cap" class="mono" value="0.25" step="0.05" min="0.01" max="2.50">
+                      </label>
+                    </div>
+                  </div>
+
+                  <button type="button" class="composer-pill composer-pill-ghost" id="btn-attach-ctx" title="Attach file or simulation run context">
+                    <span>@ Context</span>
+                  </button>
+                </div>
+
+                <div class="composer-send-wrap">
+                  <span class="composer-hint mono">⌘↵</span>
+                  <button type="button" class="btn-send" id="btn-send" aria-label="Send message">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M8 12.5V3.5M8 3.5L4 7.5M8 3.5L12 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DRAGGABLE SPLIT HANDLE -->
+        <div class="split-handle" id="split-handle" role="separator" aria-orientation="vertical" aria-label="Resize chat and workbench panes" tabindex="0"></div>
+
+        <!-- RIGHT SIDE: ENGINEERING WORKBENCH / IDE CANVAS -->
+        <main class="stage-pane" id="stage-pane" aria-label="Engineering workbench stage">
+          <!-- Stage Header Bar -->
+          <div class="stage-header" id="stage-header">
+            <div class="stage-tabs" role="tablist" aria-label="Workbench views">
+              <button type="button" role="tab" class="stage-tab is-active" data-stage-tab="viewport" aria-selected="true">Viewport</button>
+              <button type="button" role="tab" class="stage-tab" data-stage-tab="code" aria-selected="false">Code</button>
+              <button type="button" role="tab" class="stage-tab" data-stage-tab="verify" aria-selected="false">
+                Verify <span class="tab-badge-ok mono" id="tab-verify-count">4/4</span>
+              </button>
+              <button type="button" role="tab" class="stage-tab" data-stage-tab="split" aria-selected="false" id="tab-split-mode">Split 3D + Code</button>
+              <button type="button" role="tab" class="stage-tab" data-stage-tab="artifacts" aria-selected="false">Artifacts</button>
+            </div>
+
+            <div class="stage-actions">
+              <span class="stage-meta mono" id="stage-run-meta">18 streams · 3 bodies · 0.71s</span>
+              <button type="button" class="btn-subtle btn-subtle-mono" id="btn-capture-3d">Capture Metal 3D</button>
+            </div>
+          </div>
+
+          <!-- Stage Panels -->
+          <div class="stage-body" id="stage-body">
+            <!-- VIEW 1: 3D VIEWPORT + TELEMETRY -->
+            <div class="stage-view is-active" id="view-viewport" data-view="viewport">
+              <div class="viewport-upper" id="viewport-upper">
+                <canvas id="canvas-3d" aria-label="Interactive 3D simulation viewport"></canvas>
+
+                <!-- Floating Minimal HUD Overlays -->
+                <div class="hud-top-left mono">
+                  <span class="hud-tag" id="hud-sim-title">FIGURE_EIGHT_3BODY</span>
+                  <span class="hud-dim" id="hud-sim-stats">REF GRID · SPAN 1.784</span>
+                </div>
+
+                <div class="hud-top-right">
+                  <button type="button" class="hud-btn mono" id="btn-reset-cam">Reset View</button>
+                  <button type="button" class="hud-btn mono" id="btn-toggle-grid">Grid</button>
+                </div>
+
+                <div class="hud-bottom-bar">
+                  <div class="entity-legend" id="entity-legend"></div>
+                  <div class="scrubber-group">
+                    <button type="button" class="hud-btn hud-play mono" id="btn-play">Pause</button>
+                    <input type="range" id="time-scrubber" min="0" max="1000" value="720" aria-label="Simulation timeline">
+                    <span class="scrub-time mono" id="scrub-time">t = 5.76 s</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Lower Telemetry / Inspector Dock -->
+              <div class="telemetry-lower" id="telemetry-lower">
+                <div class="dock-header">
+                  <div class="dock-tabs" id="lattice-dock-tabs">
+                    <button type="button" class="dock-tab is-active" data-dock="signals">Telemetry Signals</button>
+                    <button type="button" class="dock-tab" data-dock="inline-code">Schematic</button>
+                    <button type="button" class="dock-tab" data-dock="inline-verify">Invariants (4/4)</button>
+                  </div>
+                  <div class="dock-tools">
+                    <select id="signal-select" class="signal-select mono" aria-label="Select telemetry channel"></select>
+                    <div class="channel-readouts mono" id="channel-readouts"></div>
+                  </div>
+                </div>
+
+                <div class="dock-panel is-active" data-dock-panel="signals">
+                  <svg id="telemetry-svg" viewBox="0 0 760 190" preserveAspectRatio="none" role="img" aria-label="Telemetry time series"></svg>
+                </div>
+
+                <div class="dock-panel" data-dock-panel="inline-code">
+                  <pre class="mini-code mono" id="dock-code-preview"></pre>
+                </div>
+
+                <div class="dock-panel" data-dock-panel="inline-verify">
+                  <div class="mini-verify-list" id="dock-verify-preview"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 2: CODE & SCHEMATIC EDITOR -->
+            <div class="stage-view" id="view-code" data-view="code">
+              <div class="ide-layout">
+                <div class="ide-file-tree" aria-label="Workspace files">
+                  <div class="ide-tree-head mono">WORKSPACE FILES</div>
+                  <div class="ide-tree-list" id="ide-tree-list"></div>
+                  <div class="ide-tree-head mono" style="margin-top: 14px;">CHECKPOINTS</div>
+                  <div class="ide-tree-list" id="ide-checkpoint-list"></div>
+                </div>
+                <div class="ide-editor-col">
+                  <div class="ide-editor-bar">
+                    <div class="ide-file-crumb">
+                      <span class="file-kind-pill mono" id="editor-kind-pill">SCHEMATIC</span>
+                      <span class="mono" id="editor-file-path">runs/figure_eight_3body_71ae72/db_schematic.py</span>
+                    </div>
+                    <div class="ide-editor-actions">
+                      <button type="button" class="btn-subtle mono">Revert</button>
+                      <button type="button" class="btn-primary-sm">Save &amp; Sync</button>
+                    </div>
+                  </div>
+                  <div class="code-surface mono" id="code-surface"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 3: INDEPENDENT VERIFICATION & PROVENANCE -->
+            <div class="stage-view" id="view-verify" data-view="verify">
+              <div class="verify-wrap">
+                <div class="verify-banner">
+                  <div class="verify-banner-left">
+                    <span class="verify-seal mono">VERIFIED · PASS 4/4</span>
+                    <span class="verify-hash mono" id="verify-hash">sha256:adef25d0b4e9c718</span>
+                  </div>
+                  <div class="verify-kpis mono" id="verify-kpis"></div>
+                </div>
+
+                <div class="verify-cards" id="verify-cards"></div>
+              </div>
+            </div>
+
+            <!-- VIEW 4: SPLIT 3D + CODE (Cursor / Foundry IDE mode) -->
+            <div class="stage-view" id="view-split" data-view="split">
+              <div class="dual-stage">
+                <div class="dual-top">
+                  <canvas id="canvas-3d-mini" aria-label="Live 3D preview alongside code"></canvas>
+                  <div class="hud-top-left mono">
+                    <span class="hud-tag">LIVE 3D PREVIEW</span>
+                    <span class="hud-dim" id="mini-hud-label">3 bodies · synced</span>
+                  </div>
+                </div>
+                <div class="dual-bottom">
+                  <div class="ide-editor-bar">
+                    <div class="ide-file-crumb">
+                      <span class="file-kind-pill mono">PY</span>
+                      <span class="mono" id="split-file-path">main.py</span>
+                    </div>
+                    <div class="ide-editor-actions">
+                      <button type="button" class="btn-subtle mono" data-jump-file="schematic">db_schematic.py</button>
+                      <button type="button" class="btn-primary-sm">Run Simulation</button>
+                    </div>
+                  </div>
+                  <div class="code-surface mono" id="split-code-surface"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 5: ARTIFACTS GALLERY -->
+            <div class="stage-view" id="view-artifacts" data-view="artifacts">
+              <div class="artifacts-wrap" id="artifacts-wrap"></div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script src="./concepts.js"></script>
+</body>
+</html>

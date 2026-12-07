@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "elodin_version": "0.21.1",
+  "bullets": [
+    {
+      "id": "pb_01_spawn_list",
+      "domain": "ecs_world",
+      "tags": ["world_spawn_varargs", "spawn", "archetype", "multi-archetype", "w.spawn"],
+      "rule": "Pass multiple archetypes/components to w.spawn() in one Python list.",
+      "anti_pattern": "w.spawn(el.Body(...), MyArch(), name='e') raises TypeError.",
+      "fix_example": "w.spawn([el.Body(...), MyArch()], name='e')",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    },
+    {
+      "id": "pb_02_archetype_dataclass",
+      "domain": "ecs_world",
+      "tags": ["archetype_missing_dataclass", "dataclass", "el.dataclass", "Archetype"],
+      "rule": "Decorate every custom `class MyArch(el.Archetype):` with `@el.dataclass`.",
+      "anti_pattern": "Omitting `@el.dataclass` on `el.Archetype` drops fields or crashes spawn.",
+      "fix_example": "@el.dataclass\nclass MyArch(el.Archetype):\n    cmd: ThrustCmd = field(default_factory=lambda: jnp.float64(0.0))",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    },
+    {
+      "id": "pb_03_system_return_annotations",
+      "domain": "systems",
+      "tags": ["missing_elodin_system_annotation", "el.map", "el.map_seq", "el.system", "annotations", "return_type"],
+      "rule": "Annotate every input and return type (`-> Comp` or `-> tuple[A, B]`) on `@el.map`, `@el.map_seq`, and `@el.system`.",
+      "anti_pattern": "Missing return/param annotations fail ECS query binding in world.build().",
+      "fix_example": "@el.map\ndef ctrl(p: el.WorldPos, ie: IntErr) -> tuple[IntErr, ThrustCmd]: ...",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    },
+    {
+      "id": "pb_04_no_call_annotated_in_spawn",
+      "domain": "ecs_world",
+      "tags": ["annotated_component_called_as_archetype", "Annotated", "el.C", "Component", "spawn"],
+      "rule": "Never call an `Annotated` component alias in `w.spawn()`; use `el.C(Comp, val)` or an `@el.dataclass` Archetype.",
+      "anti_pattern": "w.spawn([el.Body(...), FuelMass(200.0)]) fails (Annotated is not callable).",
+      "fix_example": "w.spawn([el.Body(...), el.C(FuelMass, jnp.float64(200.0))], name='lander')",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    },
+    {
+      "id": "pb_05_dynamic_inertia_update",
+      "domain": "dynamics",
+      "tags": ["variable-mass", "inertia", "SpatialInertia", "el.Inertia", "propellant", "staging"],
+      "rule": "Update variable mass/propellant via `el.SpatialInertia(mass=m, inertia=I)` in an `@el.map` piped BEFORE `el.six_dof` (`prop_sys | el.six_dof(sys=forces)`).",
+      "anti_pattern": "Mutating propellant/discrete state INSIDE `el.six_dof(sys=...)` runs 4x per tick under RK4 (burning 4x fuel)!",
+      "fix_example": "return p_next, el.SpatialInertia(mass=m_next, inertia=I0 * (m_next / M0))",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    },
+    {
+      "id": "pb_06_no_future_annotations",
+      "domain": "systems",
+      "tags": ["pep563", "future_annotations", "ForwardRef", "__metadata__"],
+      "rule": "NEVER use `from __future__ import annotations` in Elodin sim files.",
+      "anti_pattern": "PEP 563 breaks `@el.map` with `AttributeError: 'ForwardRef' has no '__metadata__'`.",
+      "fix_example": "Delete `from __future__ import annotations`; use concrete runtime annotations.",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    },
+    {
+      "id": "pb_07_ecs_vs_spatial_types",
+      "domain": "spatial_math",
+      "tags": ["WorldPos", "WorldVel", "Force", "Inertia", "SpatialTransform", "SpatialMotion", "SpatialForce", "SpatialInertia"],
+      "rule": "Annotate systems with `el.WorldPos/WorldVel/Force/Inertia`; construct values with `el.SpatialTransform/Motion/Force/Inertia`.",
+      "anti_pattern": "Using `el.SpatialTransform` in `@el.map` signatures or calling `el.WorldPos(...)`.",
+      "fix_example": "@el.map\ndef grav(f: el.Force, i: el.Inertia) -> el.Force: return f + el.SpatialForce(linear=...)",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    },
+    {
+      "id": "pb_08_quaternion_inverse_and_frame",
+      "domain": "spatial_math",
+      "tags": ["quaternion", "inverse", "conjugate", "angular_momentum", "body_frame", "dzhanibekov", "inertia"],
+      "rule": "Use `q.inverse()` (not `.conjugate()`); `el.Inertia` is body-frame while `WorldVel` is world-frame.",
+      "anti_pattern": "`q.conjugate()` raises AttributeError; `I_body * omega_world` leaks angular momentum.",
+      "fix_example": "wb = pos.angular().inverse() @ vel.angular(); Lw = pos.angular() @ (inertia.inertia_diag() * wb)",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    },
+    {
+      "id": "pb_09_graphquery_ordering",
+      "domain": "multibody",
+      "tags": ["GraphQuery", "edge_fold", "force_ordering", "n-body", "spring", "six_dof"],
+      "rule": "`GraphQuery.edge_fold(..., el.Force, ...)` overwrites `el.Force`; place it FIRST in `el.six_dof(sys=graph_force | per_body)`.",
+      "anti_pattern": "`el.six_dof(sys=drag | graph_force)` erases per-body forces every tick.",
+      "fix_example": "el.six_dof(sys=pairwise_graph_force | per_body_force, integrator=el.Integrator.Rk4)",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    },
+    {
+      "id": "pb_10_cranelift_prng",
+      "domain": "gnc",
+      "tags": ["prng", "noise", "random", "cranelift", "fold_in", "sensor"],
+      "rule": "Generate Cranelift-safe per-tick noise via `jax.random.fold_in(jax.random.key(SEED), step.astype(jnp.uint32))`.",
+      "anti_pattern": "Python `random`/`np.random` inside `@el.map` freezes a single trace constant.",
+      "fix_example": "key = jax.random.fold_in(jax.random.key(42), ns.astype(jnp.uint32)); noise = SIGMA * jax.random.normal(key, (), jnp.float64)",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    },
+    {
+      "id": "pb_11_gnc_sensor_control_separation",
+      "domain": "gnc",
+      "tags": ["kalman", "gnc", "isolation", "sensor", "controller", "estimator", "ontology"],
+      "rule": "Split sensor/estimator (`WorldPos` -> `KfState`) from controller (reads ONLY `KfState`/`Est*`, never truth `WorldPos`/`WorldVel`).",
+      "anti_pattern": "Controller reading `el.WorldPos` directly leaks truth and fails isolation proofs.",
+      "fix_example": "sys = sense_and_estimate | estimate_only_controller | el.six_dof(sys=apply_forces)",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    },
+    {
+      "id": "pb_12_joseph_covariance",
+      "domain": "gnc",
+      "tags": ["kalman", "ekf", "covariance", "joseph", "numerical_stability", "psd"],
+      "rule": "Use Joseph-form Kalman covariance update `(I-KH) P (I-KH)^T + K R K^T` for PSD stability.",
+      "anti_pattern": "Naive `(I - K@H) @ P_pred` loses symmetry and drifts negative over long runs.",
+      "fix_example": "I_KH = jnp.eye(2) - jnp.outer(K, H[0]); P = I_KH @ P_pred @ I_KH.T + jnp.outer(K, K) * R",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    },
+    {
+      "id": "pb_13_zero_norm_guard",
+      "domain": "numerics",
+      "tags": ["nan", "norm", "division_by_zero", "linalg.norm", "softening"],
+      "rule": "Clamp norm denominators with `jnp.maximum(jnp.linalg.norm(v), 1e-12)` to prevent `0/0` NaNs.",
+      "anti_pattern": "`v / jnp.linalg.norm(v)` yields NaN at zero velocity or coincident positions.",
+      "fix_example": "u = r / jnp.maximum(jnp.linalg.norm(r), 1e-12)",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    },
+    {
+      "id": "pb_14_jnp_where_no_python_if",
+      "domain": "numerics",
+      "tags": ["TracerBoolConversionError", "jnp.where", "jax.lax.cond", "branching", "control_flow"],
+      "rule": "Use `jnp.where` or `jax.lax.cond` instead of Python `if` on traced JAX arrays.",
+      "anti_pattern": "`if pos.linear()[2] <= 0:` raises `TracerBoolConversionError`.",
+      "fix_example": "thrust = jnp.where((prop > 0.0) & (landed < 0.5), cmd, 0.0)",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    },
+    {
+      "id": "pb_15_headless_run_contract",
+      "domain": "execution",
+      "tags": ["w.run", "max_ticks", "interactive", "ELODIN_DB_PATH", "headless"],
+      "rule": "Call `w.run(..., max_ticks=..., interactive=False, db_path=os.environ.get('ELODIN_DB_PATH'))` at top level or under `__main__`.",
+      "anti_pattern": "Omitting `interactive=False` or `max_ticks` hangs headless runs indefinitely.",
+      "fix_example": "if __name__ == '__main__': w.run(sys, simulation_rate=HZ, max_ticks=N, interactive=False, db_path=os.environ.get('ELODIN_DB_PATH'))",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    },
+    {
+      "id": "pb_16_spatial_ctor_kwargs",
+      "domain": "spatial_math",
+      "tags": ["SpatialForce", "SpatialTransform", "TypeError", "linear", "torque", "angular"],
+      "rule": "Use `el.SpatialForce(linear=..., torque=...)` (not `force=`) and `el.SpatialTransform(linear=..., angular=...)` (not `position=`).",
+      "anti_pattern": "`SpatialForce(force=f)` or `SpatialTransform(position=p)` raises TypeError.",
+      "fix_example": "el.SpatialForce(linear=jnp.array([0.0, 0.0, -9.81]), torque=jnp.zeros(3))",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    },
+    {
+      "id": "pb_17_sim_sweep_modes",
+      "domain": "optimization",
+      "tags": ["sim_sweep", "optimize", "monte_carlo", "parameter_bounds", "constraints", "dispersion"],
+      "rule": "Use `sim_sweep(sampling_mode='optimize')` for constrained design optimization and `sampling_mode='monte_carlo'` for 3-sigma dispersion.",
+      "anti_pattern": "Manual `sim_run` guess loops burn LLM tokens and miss constrained optima.",
+      "fix_example": "sim_sweep(sampling_mode='optimize', parameter_bounds={'kp':[4,28],'kd':[1.5,16]}, constraints=[{'metric':'overshoot_pct','max':15.0}], ...)",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    },
+    {
+      "id": "pb_18_verify_contract_params",
+      "domain": "verification",
+      "tags": ["verify_contract", "stat", "n_body_G", "estimation_rmse_improvement", "powered_descent", "range_bound"],
+      "rule": "Use exact `verify_contract` params: `stat='max'|'final'`, `entities`+`n_body_G`, `estimation_rmse_improvement`, `powered_descent`.",
+      "anti_pattern": "Omitting `stat='final'` fails transients; omitting `n_body_G` checks single-body energy.",
+      "fix_example": "{'name':'td','check_type':'powered_descent','params':{'entity':'lander','max_touchdown_speed':2.0}}",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    },
+    {
+      "id": "pb_19_touchdown_clamp",
+      "domain": "dynamics",
+      "tags": ["powered_descent", "touchdown", "landing", "clamp", "lunar", "lander"],
+      "rule": "Record touchdown velocity before clamping, then latch `landed=1`, `z=0`, `v=0` in a post-`six_dof` `@el.map`.",
+      "anti_pattern": "Clamping before recording hides impact speed; omitting clamp sinks below z=0.",
+      "fix_example": "just_hit = (landed < 0.5) & (pos.linear()[2] <= 0.0); td_v = jnp.where(just_hit, jnp.linalg.norm(vel.linear()), td_v)",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    },
+    {
+      "id": "pb_20_ui_schematics_v0211",
+      "domain": "visualization",
+      "tags": ["schematic", "elodin.ui", "ui.box", "ui.cuboid", "ui.graph", "metal"],
+      "rule": "Use `ui.box(...)` (not `ui.cuboid`) and single-string `ui.graph('ent.comp', name='...')` for Metal schematics.",
+      "anti_pattern": "`ui.cuboid` does not exist in v0.21.1 and list args to `ui.graph` break KDL.",
+      "fix_example": "ui.object_3d('lander.world_pos', mesh=ui.box(x=1.2, y=1.2, z=0.8)); ui.graph('lander.world_pos', name='Alt')",
+      "helpful": 1,
+      "harmful": 0,
+      "provenance": "verified_elodin_v0.21.1"
+    }
+  ]
+}

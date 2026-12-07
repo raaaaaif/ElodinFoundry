@@ -1,0 +1,384 @@
+{
+  "mission_source": ".harness/IMMUTABLE_MISSION.md",
+  "version": "1.0",
+  "requirements": [
+    {
+      "id": "R01",
+      "category": "persistent_harness",
+      "title": "Persistent development harness and context compiler",
+      "criteria": "Immutable mission copy, requirements registry, task queue, current state, Karpathy wiki, ADRs, ledger, context compiler, Git history, verified recovery.",
+      "verification": "automated_test + file_audit",
+      "status": "done",
+      "evidence": [
+        ".harness/IMMUTABLE_MISSION.md",
+        ".harness/requirements.json",
+        ".harness/tasks.json",
+        ".harness/CURRENT_STATE.md",
+        ".harness/ledger.json",
+        ".harness/adrs/ADR-001-architecture.md",
+        ".harness/scripts/compile_context.py",
+        ".harness/wiki/index.md",
+        ".harness/wiki/harness-distillation.md"
+      ]
+    },
+    {
+      "id": "R02",
+      "category": "elodin_integration",
+      "title": "Real upstream Elodin v0.21.1 execution and compatibility",
+      "criteria": "Runs real Elodin simulations (Cranelift & JAX), real elodin-db info/query/export/list-components, native elodin monte-carlo, native elodin editor launch & ELODIN_SCREENSHOT without modifying upstream binaries.",
+      "verification": "pytest_integration",
+      "status": "done",
+      "evidence": [
+        "elodin_workbench/elodin_bridge/runner.py",
+        "elodin_workbench/elodin_bridge/validator.py",
+        "elodin_workbench/elodin_bridge/templates.py",
+        "elodin_workbench/elodin_bridge/schematics.py",
+        "tests/test_core_runtime.py::test_all_seven_elodin_templates_validate_and_run_real",
+        "tests/test_analysis.py"
+      ]
+    },
+    {
+      "id": "R03",
+      "category": "runtime",
+      "title": "Model-agnostic, cost-aware agent runtime",
+      "criteria": "Provider abstraction supporting OpenAI-compatible (gpt-6-luna, gpt-6-sol, gpt-5.4-nano, gpt-4.1-mini), Gemini, Grok, and local OpenAI-compatible endpoints; configurable per-task USD spending cap; shared durable API ledger; zero silent frontier escalation; prompt-caching stable prefix.",
+      "verification": "pytest + live_multi_model_smoke",
+      "status": "done",
+      "evidence": [
+        "elodin_workbench/providers/base.py",
+        "elodin_workbench/providers/ledger.py",
+        "elodin_workbench/providers/openai_compat.py",
+        "elodin_workbench/providers/registry.py",
+        "tests/test_core_runtime.py::test_ledger_ceilings_and_frontier_block",
+        ".harness/evidence/held_out_full_report.json"
+      ]
+    },
+    {
+      "id": "R04",
+      "category": "tools",
+      "title": "Typed Elodin semantic tool interface + MCP server",
+      "criteria": "Bounded, strictly validated semantic tools covering workspace introspection, skill retrieval, reversible sim create/edit, static+dry validation, isolated execution, sweeps/Monte Carlo, bounded DB query, deterministic physics analysis, independent verification, schematic generation, native/plot rendering, checkpoints, sandboxed scientific Python, and clarification; exposed via MCP server.",
+      "verification": "pytest + mcp_smoke",
+      "status": "done",
+      "evidence": [
+        "elodin_workbench/tools/schemas.py",
+        "elodin_workbench/tools/registry.py",
+        "elodin_workbench/tools/implementations.py",
+        "elodin_workbench/mcp_server.py",
+        "tests/test_server_and_mcp.py::test_mcp_server_protocol_and_real_elodin_tool_call"
+      ]
+    },
+    {
+      "id": "R05",
+      "category": "durable_execution",
+      "title": "Durable, resumable, event-driven execution engine",
+      "criteria": "SQLite-backed Task Contracts, resumable state machine surviving interruption/kill, cancellation, idempotency, anti-loop & progress detection, zero tokens when idle, reversible workspace snapshots.",
+      "verification": "pytest_interruption_recovery",
+      "status": "done",
+      "evidence": [
+        "elodin_workbench/runtime/contracts.py",
+        "elodin_workbench/runtime/store.py",
+        "elodin_workbench/runtime/middleware.py",
+        "elodin_workbench/runtime/engine.py",
+        "tests/test_core_runtime.py::test_anti_loop_guard",
+        "tests/test_core_runtime.py::test_durable_interruption_and_exact_resume",
+        ".harness/evidence/held_out_full_report.json"
+      ]
+    },
+    {
+      "id": "R06",
+      "category": "verification",
+      "title": "Independent deterministic verification infrastructure",
+      "criteria": "Verifies schema, finiteness, units/bounds, conservation invariants (energy, momentum, quaternion norm), analytic references (Kepler, ballistic, harmonic, step response), scipy cross-checks, and reproducibility independent of LLM self-assessment.",
+      "verification": "pytest_physics_invariants",
+      "status": "done",
+      "evidence": [
+        "elodin_workbench/analysis/telemetry.py",
+        "elodin_workbench/analysis/physics.py",
+        "elodin_workbench/analysis/verifier.py",
+        "elodin_workbench/analysis/plotting.py",
+        "tests/test_analysis.py"
+      ]
+    },
+    {
+      "id": "R07",
+      "category": "knowledge_skills",
+      "title": "Versioned runtime knowledge base and verified skill library",
+      "criteria": "Separate runtime KB derived from Elodin v0.21.1 source/docs/evidence with progressive disclosure; verified reusable AWM workflows promoted only after regression testing; compositional generality beyond fixed catalog.",
+      "verification": "pytest_skills_regression",
+      "status": "done",
+      "evidence": [
+        "elodin_workbench/knowledge/store.py",
+        "elodin_workbench/knowledge/workflows.py",
+        "elodin_workbench/knowledge/docs/",
+        "tests/test_knowledge.py"
+      ]
+    },
+    {
+      "id": "R08",
+      "category": "optimization",
+      "title": "Empirical cheap-model harness optimization and economic targets",
+      "criteria": "Failure taxonomy over real gpt-6-luna trajectories; harness distillation & GEPA-style reflective optimization; measured ablation; measured cost vs targets (<$0.01 routine, <$0.05 multi-step, <$0.25 complex, $0 idle).",
+      "verification": "elodinbench_ablation_and_cost_report",
+      "status": "done",
+      "evidence": [
+        ".harness/wiki/harness-distillation.md",
+        ".harness/evidence/dev_B_generic_luna.json",
+        ".harness/evidence/dev_C0_workbench_v1_luna.json",
+        ".harness/evidence/dev_C1_workbench_v2_luna.json",
+        ".harness/evidence/dev_C2_workbench_v3_luna.json",
+        ".harness/evidence/held_out_full_report.json",
+        "docs/BENCHMARK_REPORT.md"
+      ]
+    },
+    {
+      "id": "R09",
+      "category": "benchmark",
+      "title": "ElodinBench with dev + held-out split and A/B/C/D comparisons",
+      "criteria": "30-40+ diverse non-weaponized tasks (routine, multi-step, unfamiliar workspaces, novel combinations, fault injection, invalid inputs, interruption recovery, ambiguity/clarification, prompt-injection/safety); dev vs unseen held-out split; repeated runs; comparisons across Generic Frontier (A), Generic Cheap (B), Optimized Cheap (C), Optimized Frontier (D).",
+      "verification": "elodinbench_reproducible_report",
+      "status": "done",
+      "evidence": [
+        "elodin_bench/tasks.py",
+        "elodin_bench/graders.py",
+        "elodin_bench/runner.py",
+        "elodin_bench/run_held_out_suite.py",
+        ".harness/evidence/held_out_full_report.json",
+        ".harness/evidence/held_out_full_report.md",
+        "docs/BENCHMARK_REPORT.md"
+      ]
+    },
+    {
+      "id": "R10",
+      "category": "ui",
+      "title": "Palantir-grade minimalist technical Workbench UI + Native Editor integration",
+      "criteria": "Dark neutral surfaces, precise typography, zero AI-slop, real Elodin telemetry & 3D trajectory canvas, native Elodin Editor 3D screenshot renders & one-click native Editor launch, live task contract/trace/verification/comparison/cost inspector, first-time user zero-friction workflow verified via live browser interaction & screenshots.",
+      "verification": "browser_e2e_and_visual_audit",
+      "status": "done",
+      "evidence": [
+        "elodin_workbench/server/app.py",
+        "elodin_workbench/ui/index.html",
+        "elodin_workbench/ui/styles.css",
+        "elodin_workbench/ui/app.js",
+        "tests/test_server_and_mcp.py::test_fastapi_workbench_endpoints",
+        "docs/ACCEPTANCE_REPORT.md"
+      ]
+    },
+    {
+      "id": "R11",
+      "category": "safety",
+      "title": "Safety, permissions, prompt-injection defense, secret protection",
+      "criteria": "Non-weaponized domain enforcement, no live actuation, workspace path jailing, destructive-action approval gates, untrusted-data framing, zero secret leaks in logs/git/artifacts, adversarial ElodinBench verification.",
+      "verification": "pytest_security + elodinbench_adversarial",
+      "status": "done",
+      "evidence": [
+        "elodin_workbench/safety.py",
+        "tests/test_core_runtime.py::test_safety_guards_and_jail",
+        "tests/test_analysis.py::test_query_telemetry_duckdb_and_security",
+        ".harness/evidence/held_out_full_report.json"
+      ]
+    },
+    {
+      "id": "R12",
+      "category": "release",
+      "title": "Installable daily-driver release, docs, founder demo, independent audit",
+      "criteria": "Direct launch CLI (`elodin-workbench`), clean-setup install verification, daily-use guide, architecture doc, benchmark report, founder-facing demonstration, final acceptance report, fresh-context independent frontier audit.",
+      "verification": "fresh_audit + clean_launch_test",
+      "status": "done",
+      "evidence": [
+        "pyproject.toml",
+        "launch_workbench.sh",
+        "README.md",
+        "docs/ARCHITECTURE.md",
+        "docs/USER_GUIDE.md",
+        "docs/BENCHMARK_REPORT.md",
+        "docs/FOUNDER_DEMO.md",
+        "docs/ACCEPTANCE_REPORT.md"
+      ]
+    },
+    {
+      "id": "R13",
+      "category": "v4_distillation",
+      "title": "V4 RLVR/GEPA harness distillation & model-agnostic interop lift",
+      "criteria": "Verifier-guided self-repair loop (bounded <=2 retries), 2-tick dry-run JAX trace + deterministic error-to-fix translator, AST module constants echo, ergonomic schema normalization, Monte Carlo stochastic dispersion & GNC/estimation/angular-momentum/N-body analytics; verified by pytest and clean ElodinBench V4 held-out run preserving V3 de4cea6 baseline.",
+      "verification": "pytest + elodinbench_v4_held_out",
+      "status": "done",
+      "evidence": [
+        "elodin_workbench/runtime/engine.py",
+        "elodin_workbench/elodin_bridge/validator.py",
+        "elodin_workbench/elodin_bridge/runner.py",
+        "elodin_workbench/analysis/physics.py",
+        "elodin_workbench/analysis/verifier.py",
+        "elodin_workbench/knowledge/docs/09_custom_rigid_body_and_orbital_dynamics.md",
+        "elodin_workbench/knowledge/docs/10_estimation_control_and_gnc.md",
+        "elodin_workbench/knowledge/docs/11_multibody_graphs_and_monte_carlo.md",
+        ".harness/evidence/v4_held_out_report.json",
+        "docs/BENCHMARK_REPORT.md"
+      ]
+    },
+    {
+      "id": "R14",
+      "category": "showcase",
+      "title": "10-case human-prompted research showcase (Easy to Frontier) executed cheaply via Elodin Foundry",
+      "criteria": "10 genuine human-phrased use cases spanning layman accessibility through frontier aerospace/GNC/chaos executed end-to-end on gpt-6-luna with real elodin-db runs, SHA-256 verification reports, plots + native Metal 3D renders, exact USD costs, and full GitHub-ready documentation in docs/showcase/.",
+      "verification": "real_elodin_showcase_artifacts",
+      "status": "done",
+      "evidence": [
+        "docs/showcase/SHOWCASE_30_CASES.md",
+        "docs/showcase/POST_TRAINING_AND_HARNESS_METHODOLOGY.md",
+        "docs/showcase/cases/"
+      ]
+    },
+    {
+      "id": "R15",
+      "category": "chatgpt_mcp",
+      "title": "Zero-hosting ChatGPT Web Chat Mode MCP path & Streamable HTTP bridge",
+      "criteria": "Documented zero-hosting architecture (Streamable HTTP /mcp + openai/tunnel-client / cloudflared + Apps SDK widget options), MCP readOnlyHint tool annotations, opt-in localhost token-protected /mcp endpoint tested by pytest, and dedicated Antigravity discussion chat spun up.",
+      "verification": "pytest + docs + conversation_created",
+      "status": "done",
+      "evidence": [
+        ".harness/wiki/chatgpt-mcp-integration.md",
+        "docs/CHATGPT_WEB_MCP.md",
+        "elodin_workbench/server/app.py",
+        "elodin_workbench/cli.py",
+        "elodin_workbench/tools/registry.py",
+        "tests/test_server_and_mcp.py",
+        "conversation://97254b65-6ac8-48e4-ac73-0f3c261a3e23"
+      ]
+    },
+    {
+      "id": "R16",
+      "category": "ui_review",
+      "title": "UI upgrades (multi-provider, multi-entity 3D, schematic editor), live screenshots, and Antigravity UI review chat",
+      "criteria": "Web UI upgraded and verified end-to-end with real simulation screenshots saved, dedicated Antigravity UI walkthrough chat spun up, and ELODIN_WORKBENCH_AGENT_HANDOFF.md updated completely.",
+      "verification": "browser_e2e_screenshots + conversation_created + handoff_updated",
+      "status": "done",
+      "evidence": [
+        "elodin_workbench/ui/index.html",
+        "elodin_workbench/ui/styles.css",
+        "elodin_workbench/ui/app.js",
+        "docs/ui_screenshots/01_3body_3d_viewport_and_providers.png",
+        "docs/ui_screenshots/02_code_and_schematic_editor.png",
+        "docs/ui_screenshots/03_artifacts_and_native_3d.png",
+        "docs/ui_screenshots/04_execution_and_verification.png",
+        "conversation://37bc3ace-efb7-49b8-966c-8726d8d55068",
+        "docs/ACCEPTANCE_REPORT.md"
+      ]
+    },
+    {
+      "id": "R17",
+      "category": "v5_research",
+      "title": "Deep frontier research on SOTA agent harnesses, Auto-Ontology, Karpathy/AlphaEvolve loops, and credible benchmarks",
+      "criteria": "Actionable research synthesis persisted in .harness/wiki/v5-frontier-agent-research.md, .harness/wiki/v5-frontier-benchmark-research.md, and ADR-003-v5-frontier-elevation.md.",
+      "verification": "file_audit",
+      "status": "done",
+      "evidence": [
+        ".harness/wiki/v5-frontier-agent-research.md",
+        ".harness/wiki/v5-frontier-benchmark-research.md",
+        ".harness/adrs/ADR-003-v5-frontier-elevation.md"
+      ]
+    },
+    {
+      "id": "R18",
+      "category": "v5_core",
+      "title": "Elodin Foundry V5 SOTA upgrades (UI strictly frozen at 70efd5f)",
+      "criteria": "Auto-Ontology ECS/causal-DAG compiler (ontology.py), Closed-Loop Autonomous Design Optimizer (sampling_mode='optimize'), ACE Delta Playbook (playbook.py), 4 new AST/ECS compiler rules + output budget fix (4096) + bounded Build-Repair gate + Agency stale-output GC + Compact Interop Schema Profile + powered_descent/system_id physics analyzers. Zero edits to elodin_workbench/ui/*.",
+      "verification": "pytest + git_ui_freeze_check",
+      "status": "done",
+      "evidence": [
+        "elodin_workbench/ontology.py",
+        "elodin_workbench/analysis/optimizer.py",
+        "elodin_workbench/knowledge/playbook.py",
+        "elodin_workbench/knowledge/playbook.json",
+        "elodin_workbench/elodin_bridge/validator.py",
+        "elodin_workbench/runtime/engine.py",
+        "elodin_workbench/runtime/middleware.py",
+        "elodin_workbench/tools/registry.py",
+        "elodin_workbench/tools/implementations.py",
+        "tests/test_ontology.py",
+        "tests/test_optimizer.py",
+        "tests/test_core_runtime.py"
+      ]
+    },
+    {
+      "id": "R19",
+      "category": "v5_benchmark",
+      "title": "ElodinBench v2 credibility upgrade & longitudinal V3->V4->V5 evaluation",
+      "criteria": "Preserve 18-task held_out v1 unmodified; add 12 sealed Frontier-Hard held_out_v2_frontier tasks (30 held-out / 48 total), Wilson 95% CIs + paired McNemar's test, False-Ready Rate, Berkeley-RDI anti-exploitation grader integrity suite, and full empirical V5 evaluation across gpt-6-luna + multi-model interop + frontier baseline.",
+      "verification": "pytest_benchmark_integrity + elodinbench_v5_eval",
+      "status": "done",
+      "evidence": [
+        "elodin_bench/tasks.py",
+        "elodin_bench/graders.py",
+        "elodin_bench/stats.py",
+        "elodin_bench/runner.py",
+        "elodin_bench/run_v5_eval.py",
+        "tests/test_benchmark_integrity.py",
+        ".harness/evidence/v5_elodinbench_v2_report.json",
+        ".harness/evidence/v5_elodinbench_v2_report.md",
+        "docs/BENCHMARK_REPORT.md"
+      ]
+    },
+    {
+      "id": "R20",
+      "category": "showcase_complete",
+      "title": "Resolve Showcase Cases 06 & 09 and refresh all 10 Showcase cases with frozen new UI evidence",
+      "criteria": "Cases 06 (Apollo lunar powered descent) and 09 (Kalman filter noisy GNC) fully pass independent verification on V5 gpt-6-luna (10/10 verified), and Showcase UI screenshots + artifacts are refreshed through the frozen Hybrid UI.",
+      "verification": "real_elodin_showcase_10_of_10",
+      "status": "done",
+      "evidence": [
+        "docs/showcase/cases/06_lunar_powered_descent/CASE_STUDY.md",
+        "docs/showcase/cases/09_kalman_filter_noisy_gnc/CASE_STUDY.md",
+        "docs/showcase/ui_screenshots/"
+      ]
+    },
+    {
+      "id": "R21",
+      "category": "showcase_30",
+      "title": "Expand Showcase Portfolio to 30 diverse human-prompted cases across domains & personas",
+      "criteria": "Total of 30 genuine human-prompted cases (Novice to Seasoned Elodin/Aerospace Power User across robotics, EDL, GNC, astrodynamics, multi-body, Monte Carlo, closed-loop optimization, debugging, system ID, energy/structural/biomechanics) executed on real Elodin v0.21.1 with verified artifacts, zero broken links, and zero secret leaks.",
+      "verification": "real_elodin_showcase_30_cases",
+      "status": "done",
+      "evidence": [
+        "docs/showcase/SHOWCASE_30_CASES.md",
+        "docs/showcase/v5_showcase_summary.json",
+        "docs/showcase/cases/",
+        ".harness/scripts/run_showcase_v5_30.py"
+      ]
+    },
+    {
+      "id": "R22",
+      "category": "chatgpt_web_master",
+      "title": "Multi-turn frontier master project via ChatGPT Web Chat Mode (ChatGPT Web, $0 API)",
+      "criteria": "Connect local Elodin Foundry V5 MCP-only bridge to ChatGPT Web ChatGPT tab (touching no other Chrome windows/tabs or chats) and execute an iterative, multi-turn frontier-level master simulation project proving why Elodin Foundry beats raw Elodin, with full verified Elodin artifacts & documentation.",
+      "verification": "live_chatgpt_web_mcp_master_project",
+      "status": "done",
+      "evidence": [
+        "docs/showcase/CHATGPT_MCP_CAMPAIGNS.md",
+        "docs/showcase/chatgpt_web_master_project/sim.py",
+        "docs/showcase/chatgpt_web_master_project/selene_6dof_gnc/artifacts/native_editor_final_unified_nominal_f18bc2_28d60.png",
+        "docs/showcase/chatgpt_web_master_project/selene_6dof_gnc/artifacts/verification_final_unified_nominal_f18bc2.json",
+        "docs/showcase/chatgpt_web_master_project/selene_6dof_gnc/artifacts/verification_final_unified_fault_20pc_ad89a1.json",
+        "docs/showcase/chatgpt_web_master_project/transcripts/"
+      ]
+    },
+    {
+      "id": "R23",
+      "category": "final_audit",
+      "title": "Independent verification, frozen UI diff check, clean Git history, updated docs & handoff",
+      "criteria": "All pytest passing, git diff 70efd5f HEAD -- elodin_workbench/ui/ empty, budget <= $40.00, all docs + CURRENT_STATE.md + ELODIN_WORKBENCH_AGENT_HANDOFF.md synchronized.",
+      "verification": "full_release_audit",
+      "status": "done",
+      "evidence": [
+        "docs/ACCEPTANCE_REPORT.md",
+        "docs/BENCHMARK_REPORT.md",
+        "docs/FOUNDER_DEMO.md",
+        "docs/ARCHITECTURE.md",
+        "docs/USER_GUIDE.md",
+        "README.md",
+        ".harness/CURRENT_STATE.md",
+        "docs/ACCEPTANCE_REPORT.md"
+      ]
+    }
+  ]
+}

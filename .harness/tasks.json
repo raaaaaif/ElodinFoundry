@@ -1,0 +1,274 @@
+{
+  "updated_at": "2026-12-03T17:15:00-05:00",
+  "tasks": [
+    {"id": "T01", "stage": "A", "title": "Establish persistent harness, ledger, wiki, ADR-001, context compiler", "deps": [], "status": "done"},
+    {"id": "T02", "stage": "A", "title": "Verify Elodin v0.21.1 SDK, elodin-db, editor screenshot, OpenAI gpt-6-luna preflight", "deps": [], "status": "done"},
+    {"id": "T03", "stage": "B", "title": "Build provider abstraction, cost-enforced ledger, prompt-caching client", "deps": ["T01"], "status": "done"},
+    {"id": "T04", "stage": "B", "title": "Build Elodin semantic tool interface (16 typed tools) + deterministic physics analyzer + verifier", "deps": ["T01", "T02"], "status": "done"},
+    {"id": "T05", "stage": "B", "title": "Build durable SQLite execution engine, task contracts, anti-loop, safety guardrails, recovery", "deps": ["T03", "T04"], "status": "done"},
+    {"id": "T06", "stage": "B", "title": "Build versioned runtime knowledge base, progressive skill loader, AWM workflow engine, MCP server", "deps": ["T04"], "status": "done"},
+    {"id": "T07", "stage": "B", "title": "Execute real end-to-end vertical slice with gpt-6-luna on real Elodin sim", "deps": ["T05", "T06"], "status": "done"},
+    {"id": "T08", "stage": "B", "title": "Build ElodinBench (36 tasks: dev + held-out, deterministic graders, A/B/C/D runners)", "deps": ["T04", "T05"], "status": "done"},
+    {"id": "T09", "stage": "C", "title": "Run baseline A/B/C evaluations on dev set, classify cheap-model failures, distill harness & skills", "deps": ["T07", "T08"], "status": "done"},
+    {"id": "T10", "stage": "C", "title": "Build Palantir-grade Elodin Workbench web UI + FastAPI backend + native Editor launcher", "deps": ["T05", "T06"], "status": "done"},
+    {"id": "T11", "stage": "D", "title": "Run held-out ElodinBench (A/B/C/D + ablation + repeated runs + multi-model interop)", "deps": ["T09"], "status": "done"},
+    {"id": "T12", "stage": "D", "title": "Browser E2E testing, screenshot visual audit, clean-workspace first-use test, bug fixes", "deps": ["T10"], "status": "done"},
+    {"id": "T13", "stage": "E", "title": "Package installable CLI, write docs, founder demo, acceptance report, fresh-context independent audit", "deps": ["T11", "T12"], "status": "done"},
+    {
+      "id": "T14",
+      "stage": "F",
+      "title": "Audit V3 failure taxonomy, synthesize post-training/RLVR harness upgrades and ChatGPT Web MCP architecture",
+      "deps": ["T13"],
+      "status": "done",
+      "scope_files": [".harness/wiki/post-training-harness-principles.md", ".harness/wiki/chatgpt-mcp-integration.md", ".harness/adrs/ADR-002-v4-distillation-and-showcase.md"],
+      "wiki_pages": ["harness-distillation.md", "post-training-harness-principles.md", "chatgpt-mcp-integration.md"],
+      "acceptance": "Failure clusters from held_out_full_report.json diagnosed; ADR-002 and ChatGPT MCP design doc persisted in wiki."
+    },
+    {
+      "id": "T15",
+      "stage": "F",
+      "title": "Implement V4 RLVR/GEPA harness upgrades: verifier-guided self-repair, 2-tick dry-run JAX trace + error translator, AST constants echo, Monte Carlo dispersion & advanced physics analyzers, tool interop ergonomics, MCP readOnlyHint annotations",
+      "deps": ["T14"],
+      "status": "done",
+      "scope_files": [
+        "elodin_workbench/runtime/engine.py",
+        "elodin_workbench/elodin_bridge/validator.py",
+        "elodin_workbench/elodin_bridge/runner.py",
+        "elodin_workbench/tools/schemas.py",
+        "elodin_workbench/tools/registry.py",
+        "elodin_workbench/tools/implementations.py",
+        "elodin_workbench/analysis/physics.py",
+        "elodin_workbench/analysis/verifier.py",
+        "elodin_workbench/analysis/plotting.py",
+        "elodin_workbench/mcp_server.py",
+        "elodin_workbench/providers/ledger.py",
+        "tests/test_core_runtime.py",
+        "tests/test_analysis.py",
+        "tests/test_server_and_mcp.py"
+      ],
+      "wiki_pages": ["post-training-harness-principles.md", "elodin-internals.md", "failed-approaches.md"],
+      "acceptance": "All existing 49 tests + new V4 unit/integration tests pass; verifier-guided repair bounded at <=2 retries; 2-tick dry-run catches JAX trace bugs; AST constants echo present; Monte Carlo sampling & estimation/step/angular-momentum analyzers pass real Elodin tests."
+    },
+    {
+      "id": "T16",
+      "stage": "F",
+      "title": "Expand versioned runtime KB & composable AWM workflows for frontier aerospace, control, Monte Carlo, and estimation",
+      "deps": ["T14"],
+      "status": "done",
+      "scope_files": [
+        "elodin_workbench/knowledge/docs/",
+        "elodin_workbench/knowledge/workflows.py",
+        "elodin_workbench/knowledge/store.py",
+        "tests/test_knowledge.py"
+      ],
+      "wiki_pages": ["post-training-harness-principles.md", "elodin-internals.md"],
+      "acceptance": "Concise, zero-overfit v0.21.1 authoring docs covering asymmetric 6DOF / Dzhanibekov, variable-mass guidance, J2 perturbation, Monte Carlo dispersion, Kalman estimation inside Elodin, and GraphQuery multi-body patterns; all test_knowledge tests pass."
+    },
+    {
+      "id": "T17",
+      "stage": "F",
+      "title": "Upgrade Web UI (multi-provider selector, multi-entity 3D trails, schematic viewer/editor, Streamable HTTP /mcp bridge) and capture live UI screenshots",
+      "deps": ["T15"],
+      "status": "done",
+      "scope_files": [
+        "elodin_workbench/server/app.py",
+        "elodin_workbench/ui/index.html",
+        "elodin_workbench/ui/styles.css",
+        "elodin_workbench/ui/app.js",
+        "docs/CHATGPT_WEB_MCP.md",
+        "tests/test_server_and_mcp.py"
+      ],
+      "wiki_pages": ["chatgpt-mcp-integration.md"],
+      "acceptance": "UI supports OpenAI/Gemini/Grok/Ollama custom endpoints, renders multi-entity 3D trajectories with distinct color-coded trails, inspects/edits schematics, exposes opt-in /mcp Streamable HTTP JSON-RPC endpoint, passes pytest + browser E2E with real screenshots saved."
+    },
+    {
+      "id": "T18",
+      "stage": "G",
+      "title": "Run clean ElodinBench V4 held-out evaluation (gpt-6-luna 18x3 + gpt-5.4-nano + gpt-4.1-mini) and preserve V3 comparison",
+      "deps": ["T15", "T16"],
+      "status": "done",
+      "scope_files": [
+        "elodin_bench/",
+        ".harness/evidence/",
+        "docs/BENCHMARK_REPORT.md"
+      ],
+      "wiki_pages": ["harness-distillation.md", "post-training-harness-principles.md"],
+      "acceptance": "Clean V4 held-out results archived in .harness/evidence/v4_held_out_report.json without modifying V3 de4cea6 evidence; ledger reconciled; clear V3 vs V4 delta reported."
+    },
+    {
+      "id": "T19",
+      "stage": "G",
+      "title": "Execute 10 human-prompted research use cases (Easy to Frontier) cheaply via Elodin Foundry and build GitHub-ready Showcase folder in Documents",
+      "deps": ["T15", "T16", "T17"],
+      "status": "done",
+      "scope_files": [
+        "docs/showcase/"
+      ],
+      "wiki_pages": ["post-training-harness-principles.md"],
+      "acceptance": "All 10 real human-phrased use cases executed via gpt-6-luna with real elodin-db runs, real VerificationReport SHA-256 hashes, real plots + native Metal 3D renders, exact USD cost logs, and comprehensive Showcase documentation in docs/showcase/."
+    },
+    {
+      "id": "T20",
+      "stage": "H",
+      "title": "Create 2 Antigravity discussion conversations (ChatGPT Web MCP path & UI visual review with live screenshots)",
+      "deps": ["T17", "T19"],
+      "status": "done",
+      "scope_files": [".harness/wiki/chatgpt-mcp-integration.md", "docs/CHATGPT_WEB_MCP.md"],
+      "wiki_pages": ["chatgpt-mcp-integration.md"],
+      "acceptance": "Two conversations created via ConversationService in current project with complete context, screenshot paths, and clear discussion prompts."
+    },
+    {
+      "id": "T21",
+      "stage": "H",
+      "title": "Final regression verification, Git checkpoints, and update ELODIN_WORKBENCH_AGENT_HANDOFF.md + CURRENT_STATE.md + docs",
+      "deps": ["T18", "T19", "T20"],
+      "status": "done",
+      "scope_files": [
+        "docs/ACCEPTANCE_REPORT.md",
+        ".harness/CURRENT_STATE.md",
+        ".harness/requirements.json",
+        ".harness/tasks.json",
+        "docs/ACCEPTANCE_REPORT.md",
+        "README.md"
+      ],
+      "wiki_pages": ["index.md"],
+      "acceptance": "Full pytest green, doctor READY, clean git commits, accurate ledger & V4/Showcase evidence documented in ELODIN_WORKBENCH_AGENT_HANDOFF.md."
+    },
+    {
+      "id": "T22",
+      "stage": "I",
+      "title": "Commit frozen Hybrid UI + ChatGPT bridge (70efd5f), diagnose Cases 06/09, complete deep frontier agent & benchmark research",
+      "deps": ["T21"],
+      "status": "done",
+      "scope_files": [".harness/wiki/v5-frontier-agent-research.md", ".harness/wiki/v5-frontier-benchmark-research.md", ".harness/adrs/ADR-003-v5-frontier-elevation.md"],
+      "wiki_pages": ["v5-frontier-agent-research.md", "v5-frontier-benchmark-research.md"],
+      "acceptance": "Frozen UI committed at 70efd5f; empirical root causes of Cases 06/09 verified; research wiki + ADR-003 persisted."
+    },
+    {
+      "id": "T23",
+      "stage": "I",
+      "title": "Build Auto-Ontology ECS/Causal-DAG Compiler (ontology.py) + AST/ECS compiler rules + powered_descent/system_id analyzers",
+      "deps": ["T22"],
+      "status": "done",
+      "scope_files": [
+        "elodin_workbench/ontology.py",
+        "elodin_workbench/elodin_bridge/validator.py",
+        "elodin_workbench/analysis/physics.py",
+        "elodin_workbench/analysis/verifier.py",
+        "elodin_workbench/analysis/__init__.py",
+        "tests/test_ontology.py",
+        "tests/test_analysis.py"
+      ],
+      "wiki_pages": ["v5-frontier-agent-research.md", "elodin-internals.md"],
+      "acceptance": "ontology.py compiles ECS entities, causal DAG, sensor-isolation proof, and regime invariants; validator catches spawn varargs, missing @el.dataclass, missing @el.map return type, and Annotated calls; powered_descent & system_id analyzers verified on real Elodin runs."
+    },
+    {
+      "id": "T24",
+      "stage": "I",
+      "title": "Build AlphaEvolve/Karpathy Closed-Loop Simulation Optimizer (optimizer.py + sim_sweep optimize) & ACE Delta Playbook (playbook.py)",
+      "deps": ["T22"],
+      "status": "done",
+      "scope_files": [
+        "elodin_workbench/analysis/optimizer.py",
+        "elodin_workbench/analysis/plotting.py",
+        "elodin_workbench/knowledge/playbook.py",
+        "elodin_workbench/knowledge/playbook.json",
+        "elodin_workbench/knowledge/docs/",
+        "elodin_workbench/knowledge/__init__.py",
+        "elodin_workbench/knowledge/store.py",
+        "tests/test_knowledge.py",
+        "tests/test_optimizer.py"
+      ],
+      "wiki_pages": ["v5-frontier-agent-research.md", "elodin-internals.md"],
+      "acceptance": "Closed-loop parallel Elodin optimizer converges cleanly on constrained control/trajectory tasks and renders convergence PNG; ACE Playbook retrieves top-k scored deltas and supports trace curation."
+    },
+    {
+      "id": "T25",
+      "stage": "I",
+      "title": "Integrate V5 runtime upgrades (engine.py max_output=4096 + Build-Repair gate, Agency GC middleware, Compact Schema profile, tools wiring) — ZERO UI edits",
+      "deps": ["T23", "T24"],
+      "status": "done",
+      "scope_files": [
+        "elodin_workbench/runtime/engine.py",
+        "elodin_workbench/runtime/middleware.py",
+        "elodin_workbench/tools/schemas.py",
+        "elodin_workbench/tools/registry.py",
+        "elodin_workbench/tools/implementations.py",
+        "tests/test_core_runtime.py",
+        "tests/test_server_and_mcp.py"
+      ],
+      "wiki_pages": ["v5-frontier-agent-research.md", "failed-approaches.md"],
+      "acceptance": "All V5 capabilities wired cleanly through existing 16-tool surface + MCP; Agency prefix-preserving GC tested; compact schema profile tested; full pytest green; git diff 70efd5f -- elodin_workbench/ui/ is empty."
+    },
+    {
+      "id": "T26",
+      "stage": "J",
+      "title": "Build ElodinBench v2 (12 sealed Frontier-Hard tasks, statistical rigor stats.py, Berkeley-RDI anti-exploitation test suite) & run V5 empirical evaluation",
+      "deps": ["T25"],
+      "status": "done",
+      "scope_files": [
+        "elodin_bench/tasks.py",
+        "elodin_bench/graders.py",
+        "elodin_bench/stats.py",
+        "elodin_bench/runner.py",
+        "elodin_bench/run_v5_eval.py",
+        "tests/test_benchmark_integrity.py",
+        ".harness/evidence/",
+        "docs/BENCHMARK_REPORT.md"
+      ],
+      "wiki_pages": ["v5-frontier-benchmark-research.md", "harness-distillation.md"],
+      "acceptance": "18-task v1 held-out untouched + 12 new Frontier-Hard tasks added; adversarial reward-hacker scores 0.0% in test_benchmark_integrity.py; V5 held-out v1 (18x3) + v2 Frontier + multi-model interop + Wilson CIs + McNemar p-values + False-Ready Rate archived."
+    },
+    {
+      "id": "T27",
+      "stage": "K",
+      "title": "Re-run & verify all 10 Showcase cases (resolving 06 & 09 to 10/10 PASS) + refresh UI evidence through frozen Hybrid UI",
+      "deps": ["T25"],
+      "status": "done",
+      "scope_files": ["docs/showcase/"],
+      "wiki_pages": ["v5-frontier-agent-research.md"],
+      "acceptance": "Cases 01-10 all PASS independent verification on V5 gpt-6-luna (including Cases 06 & 09); fresh Hybrid UI Retina screenshots captured from live localhost:8420 and saved to Showcase."
+    },
+    {
+      "id": "T28",
+      "stage": "K",
+      "title": "Design, execute, optimize, and verify 20 brand-new Showcase cases (11-30) across diverse domains & human personas",
+      "deps": ["T27"],
+      "status": "done",
+      "scope_files": ["docs/showcase/"],
+      "wiki_pages": ["v5-frontier-agent-research.md"],
+      "acceptance": "Total 30 verified real-Elodin human-prompted cases across novices and seasoned Elodin/aerospace power users, complete CASE_STUDY.md + plots + native 3D renders + Showcase README, 0 broken links, 0 secret leaks."
+    },
+    {
+      "id": "T29",
+      "stage": "L",
+      "title": "Connect V5 MCP-only bridge to ChatGPT Web ChatGPT tab ($0 API) and execute multi-turn frontier master project",
+      "deps": ["T25"],
+      "status": "done",
+      "scope_files": [
+        "docs/showcase/chatgpt_web_master_project/",
+        "docs/CHATGPT_WEB_MCP.md"
+      ],
+      "wiki_pages": ["chatgpt-mcp-integration.md"],
+      "acceptance": "Connected via ./launch_chatgpt_bridge.sh exclusively in ChatGPT Web chatgpt.com window; multi-turn iterative frontier project built, simulated, optimized, Monte-Carlo qualified, and independently verified with real Elodin artifacts & renders."
+    },
+    {
+      "id": "T30",
+      "stage": "M",
+      "title": "Final regression audit, UI freeze verification, clean Git checkpoints, updated docs, CURRENT_STATE.md, and ELODIN_WORKBENCH_AGENT_HANDOFF.md",
+      "deps": ["T26", "T28", "T29"],
+      "status": "done",
+      "scope_files": [
+        "docs/ACCEPTANCE_REPORT.md",
+        ".harness/CURRENT_STATE.md",
+        ".harness/requirements.json",
+        ".harness/tasks.json",
+        "docs/ACCEPTANCE_REPORT.md",
+        "docs/FOUNDER_DEMO.md",
+        "README.md"
+      ],
+      "wiki_pages": ["index.md"],
+      "acceptance": "Full pytest green, git diff 70efd5f HEAD -- elodin_workbench/ui/ empty, API spend <= $40, all 6 user bullets 100% completed with reproducible evidence."
+    }
+  ]
+}

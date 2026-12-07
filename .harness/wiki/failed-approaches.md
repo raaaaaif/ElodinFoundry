@@ -1,0 +1,17 @@
+# Failed Approaches & Known Limitations Log
+
+Maintained chronologically so no agent repeats a dead end.
+
+## 2026-12-03
+1. **`gh api` TLS failure in sandboxed shell**: `gh` failed with `x509: "api.github.com" certificate is not trusted`. Workaround: `curl` and Python `urllib` work cleanly against GitHub and PyPI.
+2. **Cloning `upstream/elodin` without `git-lfs`**: Default checkout aborted on LFS pointer `assets/apollo-lunar-module.glb`. Fix: `git -c filter.lfs.smudge= -c filter.lfs.process= -c filter.lfs.required=false checkout -f HEAD` checked out the full source tree cleanly.
+3. **Invoking Elodin simulation script without `run` subcommand**: `w.run(...)` uses Clap-style CLI parsing on `sys.argv`; calling `python sim.py` without `run` exits code 2 (`Usage: sim.py <COMMAND>`). Fix: Always pass `run --no-s10 127.0.0.1:<port>`.
+4. **Passing `--read-only` to `elodin editor` v0.21.1**: Flag exists in `main` docs but NOT in released `v0.21.1` binary. Fix: omit `--read-only` on v0.21.1; copy/protect DB paths when read-only safety is required.
+5. **Opening `ball` DB in `elodin editor` without `--schematic`**: Modal dialog showed `Failed to Load Active Schematic: .../assets/schematics/main.kdl HTTP 400` because `ball` saved `"ball.kdl"` instead of `"main.kdl"`. Fix: always pass `--schematic <path>` or write active schematic under default `schematics/main.kdl`.
+
+## 2026-12-04 (V5 Distillation & ElodinBench v2)
+6. **Elodin v0.21.1 `el.six_dof` silent `clear_forces` wipe**: Any `@el.map` writing `el.Force` chained outside `el.six_dof(sys=...)` (e.g. `my_force | el.six_dof(...)`) is silently zeroed by `el.six_dof`'s internal `clear_forces` pass. Fix: compiled static AST error `force_written_outside_six_dof` in `validator.py` and added playbook rule.
+7. **Elodin v0.21.1 RK4 4× effector evaluation**: `el.six_dof(sys=...)` invokes `sys` 4 times per simulation tick under RK4; mutating discrete state (propellant mass, Kalman filter, PRNG tick counter) inside `six_dof(sys=...)` advances state 4× too fast. Fix: compiled static AST warning `state_update_inside_six_dof` in `validator.py`; always run discrete state updates BEFORE `el.six_dof(sys=...)` and read-only force effectors INSIDE `six_dof(sys=...)`.
+8. **`parse_tunnel_url` false match on `api.trycloudflare.com`**: When `cloudflared` failed TLS in the sandboxed shell, its error line `Post "https://api.trycloudflare.com/tunnel"` matched `https://[a-zA-Z0-9-]+\.trycloudflare\.com`. Fix: excluded `api.trycloudflare.com` & `www.trycloudflare.com` in `chatgpt_bridge.py` (`TRYCLOUDFLARE_RESERVED_HOSTS`) with unit test.
+9. **`elodin_bench/runner.py` `is_generic` prefix bug on `B_v5_generic_frontier_cheap`**: `condition.startswith(("A_generic", "B_generic"))` failed to match `B_v5_generic_frontier_cheap`, accidentally running `AgentEngine` instead of `GenericCodingAgent`. Fix: replaced with `is_generic_condition(condition)` (`low.startswith(("a_", "b_")) and "generic" in low`) + regression test in `tests/test_benchmark_integrity.py`, and re-ran `B_v5_generic_frontier_cheap` cleanly on true `GenericCodingAgent`.
+10. **macOS Go binaries (`cloudflared`, `gh`) + Chrome Apple Events inside agent sandbox**: In the sandboxed shell, Go binaries compiled with CGO on macOS ignore `SSL_CERT_FILE` for the sandbox proxy CA, so `cloudflared` quick-tunnels must be launched from the user's normal macOS Terminal (`./launch_chatgpt_bridge.sh`), and driving ChatGPT Web `chatgpt.com` window requires `Chrome -> View -> Developer -> Allow JavaScript from Apple Events` to be enabled by the user.

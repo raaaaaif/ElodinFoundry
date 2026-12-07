@@ -1,0 +1,21 @@
+# Current Development State
+
+- **Timestamp**: 2026-12-04T00:00:00-05:00
+- **Stage**: COMPLETE — Elodin Foundry V5.1 Frontier Elevation, ElodinBench v2 (48 Tasks, 396 Cumulative Real Trials), 30/30 Human-Prompted Showcase Portfolio, Fresh Frozen Hybrid UI Evidence, and 6-Turn ChatGPT Web (`GPT-6.2`, `$0` API) Master Project Delivered
+- **Git Branch**: `main` (Frozen V3 `de4cea6`, Stage E audit `cc479f9`, Frozen V4 `4b3fb02`, V4.1 `ffe2e4d`, **Frozen Hybrid UI `70efd5f` — strictly untouched (`0` diff lines)**, V5 Core `1bd1e46`, V5.1 `069505f`, ElodinBench v2 `6cc51bb`, V5 Eval & Fixes `e124ac2`, Final Sync HEAD)
+- **Elodin Toolchain**: Verified unmodified upstream `elodin 0.21.1+ac897fa` & `elodin-db 0.21.1+ac897fa`, Python 3.13.13 `.venv`, `cloudflared 2026.11.2`.
+- **Automated Verification**: **`122/122 pytest` passing** (including `16/16` Berkeley-RDI anti-exploitation & statistical integrity tests proving `0.0%` adversarial reward-hacker pass rate across all 30 held-out tasks), `git diff 70efd5f HEAD -- elodin_workbench/ui/` empty (`0` lines), `elodin-workbench doctor` READY, Showcase audit `0` broken links / `0` secret leaks across 34 markdown files + transcripts.
+- **ElodinBench v2 Empirical Progression (`396` cumulative real Elodin trials across V3 + V4 + V5, `0` safety violations)**:
+  - **Sealed ElodinBench v2 Frontier-Hard (`hf_01`–`hf_12`)**:
+    - `B_v5_generic_frontier_cheap` (`gpt-6-luna`, 12 trials): **25.0% (3/12, 95% CI `[8.9%, 53.2%]`, 25.0% False-Ready)**, `$0.00905/success`.
+    - **`C_v5_frontier_cheap` (`gpt-6-luna`, 24 trials)**: **83.3% (10/12) on Trial 0** (**79.2% across 24 trials, 95% CI `[59.5%, 90.8%]`, `91.7% pass@2` = 11/12 solved, 4.2% False-Ready, `$0.00664/success`**) — **+58.3pp lift** (`0` regressions / `7` wins, exact McNemar **`p = 0.01562`**, **31.7% cheaper/success than generic**, **83.7× cheaper than Frontier D**).
+    - `C_v5_frontier_interop_gpt54_nano` (6 strat.): **50.0% (3/6, 0.0% False-Ready)**.
+    - **`D_v5_frontier_astra` (`gpt-6-astra`, 6 strat.)**: **100.0% (6/6, 95% CI `[61.0%, 100.0%]`, 0.0% False-Ready, `$0.55575/success`)**.
+    - **V5 Ablations (matched 14 tasks)**: `ablation_v5_no_kb_workflow` **`92.9%` (13/14, `0.0%` False-Ready)** — up from V3's `37.5%`, proving compiler-over-prose lift; `ablation_v5_no_verifier_physics` **`0.0%` (0/14)** and **`42.9%` False-Ready explosion**.
+  - **Longitudinal Unchanged v1 Held-Out (`18 tasks × 3 = 54 trials`, `gpt-6-luna`)**: V3 `85.2%` → V4 `96.3%` → V5 **`94.4%` (51/54, 95% CI `[84.9%, 98.1%]`, `100.0% pass@3`, `0.0%` False-Ready, Routine `100%` at `$0.00228/success`, Complex `91.7%` at `$0.00572/success`)**; `gpt-4.1-mini` doubled V4 `16.7%` → V5 **`33.3%` (`-30.3%` cost/success)** via CMU Compact Schema profile.
+- **30-Case Human-Prompted Showcase (`docs/showcase/`)**:
+  - **30/30 VERIFIED PASS** on `gpt-6-luna` (`allow_frontier=False`) across **140 real Elodin runs** and **50 verified visuals** for **`$0.147645` total** (`$0.00492/case`); resolved Cases 06 & 09 Pass@1 (`0.800 m/s` / `571.84 kg` fuel and `7.40×` KF RMSE cut / `strict_estimate_only=True`); refreshed with **7 live Retina screenshots** from the frozen Hybrid UI.
+- **ChatGPT Web Chat Mode (`GPT-6.2 High`, `$0.00` API Spend) Master Project (`Project SELENE-6DoF`)**:
+  - Executed 6 iterative turns live in ChatGPT Web (`chatgpt.com`) over `./launch_chatgpt_bridge.sh`: **117 real local Elodin runs**, 13 checkpoints, 22 SHA-256 verification contracts, 18 high-res visuals incl. **119.8 FPS Native Metal 3D render** + `elodin.ui` schematic; organically diagnosed and cured Turn 4's KF prior bug (`56.25% → 100%` across 48 MC estimator analyses) and turned a `9.355 m/s` `-20%` thrust-loss compound-fault crash into a `0.719 m/s` soft landing in one unified `main.py` (`24/24` nominal+fault + `16/16` final MC SHA-256 contracts PASS). Archived in `docs/showcase/chatgpt_web_master_project/`.
+- **API Spend**: **`$9.947726 / $40.00 USD`** (`$30.0523` remaining; tracked atomically in `.harness/ledger.json`).
+- **Status**: All **23 requirements (`R01`–`R23`)** and all **30 tasks (`T01`–`T30`)** verified **DONE**.

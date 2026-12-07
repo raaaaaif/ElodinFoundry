@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en" data-scene="3body">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Elodin Foundry — Final Hybrid UI Concept</title>
+  <link rel="stylesheet" href="./final_hybrid.css">
+</head>
+<body>
+  <!-- Subtle Preview Switcher Bar (press H to hide for pure fullscreen) -->
+  <nav class="review-bar" id="review-bar" aria-label="Final concept preview controls">
+    <div class="review-left">
+      <span class="review-eyebrow mono">FINAL HYBRID CONCEPT</span>
+      <span class="review-desc">Canvas Chat + Elodin Native Graphite/Bone + Split IDE</span>
+    </div>
+    <div class="review-right">
+      <div class="review-group" role="group" aria-label="Preview states">
+        <button type="button" class="review-pill" data-preset="empty">1. Empty Welcome</button>
+        <button type="button" class="review-pill is-active" data-preset="3body">2. Active 3-Body</button>
+        <button type="button" class="review-pill" data-preset="leo-split">3. LEO Split 3D+Code</button>
+        <button type="button" class="review-pill" data-preset="code-ide">4. Multi-File IDE</button>
+        <button type="button" class="review-pill" data-preset="code-dual">4b. Dual-File Split</button>
+        <button type="button" class="review-pill" data-preset="verify-pop">5. Verify + Model Menu</button>
+      </div>
+      <button type="button" class="review-hide" id="btn-hide-review">Hide (H)</button>
+    </div>
+  </nav>
+
+  <button type="button" class="review-restore" id="btn-restore-review" hidden>Show Preview Bar (H)</button>
+
+  <!-- ==================== ELODIN FOUNDRY APPLICATION SHELL ==================== -->
+  <div class="app-shell">
+    <!-- Ultra-Clean Minimal Header (42px — zero topbar bureaucracy) -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <button type="button" class="icon-btn" id="btn-toggle-drawer" title="Toggle workspaces, runs, files & knowledge" aria-label="Toggle workspace drawer" aria-expanded="false">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="1.5" y="2.5" width="13" height="11" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="5.5" y1="2.5" x2="5.5" y2="13.5" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </button>
+
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Elodin Foundry</span>
+        </div>
+
+        <span class="topbar-slash" aria-hidden="true">/</span>
+
+        <button type="button" class="ws-btn" id="ws-btn">
+          <span id="ws-label">three_body_demo</span>
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="status-pill mono" id="btn-ledger" title="Runtime status & cumulative API spend">
+          <span class="status-dot"></span>
+          <span>Elodin Ready</span>
+          <span class="pill-sep">·</span>
+          <span id="ledger-text">$5.18 / $40</span>
+        </button>
+
+        <button type="button" class="btn-elodin" id="btn-open-elodin">
+          <span>Open in Elodin</span>
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Application Area -->
+    <div class="workspace-frame">
+      <!-- Slide-Out Power-User Navigator Drawer (Hidden by default so newcomers stay calm) -->
+      <aside class="nav-drawer" id="nav-drawer" hidden aria-label="Workspace navigator">
+        <div class="drawer-top">
+          <span class="drawer-heading">Workspace</span>
+          <div class="drawer-top-actions">
+            <button type="button" class="drawer-new-btn" id="btn-new-ws">+ New</button>
+            <button type="button" class="icon-btn icon-btn-sm" id="btn-close-drawer" aria-label="Close navigator">×</button>
+          </div>
+        </div>
+
+        <div class="drawer-scroll">
+          <section class="drawer-sec">
+            <div class="drawer-sec-head">
+              <span>THREADS</span>
+              <span class="mono">2</span>
+            </div>
+            <button type="button" class="drawer-row is-active" data-nav-scene="3body">
+              <span class="drawer-row-main">Three-Body Choreography</span>
+              <span class="drawer-row-sub mono">three_body_demo · PASS 4/4</span>
+            </button>
+            <button type="button" class="drawer-row" data-nav-scene="leo">
+              <span class="drawer-row-main">500 km Circular LEO Audit</span>
+              <span class="drawer-row-sub mono">default · $0.00126 · PASS 4/4</span>
+            </button>
+          </section>
+
+          <section class="drawer-sec">
+            <div class="drawer-sec-head">
+              <span>SIMULATION RUNS</span>
+              <span class="mono">2</span>
+            </div>
+            <div class="drawer-row is-active">
+              <div class="drawer-row-line">
+                <span class="drawer-row-main mono">figure_eight_3body_71ae</span>
+                <span class="run-badge mono">0.71s</span>
+              </div>
+              <span class="drawer-row-sub mono">34 comps · JIT 142ms · 3 bodies</span>
+            </div>
+            <div class="drawer-row">
+              <div class="drawer-row-line">
+                <span class="drawer-row-main mono">leo_500km_774197</span>
+                <span class="run-badge mono">0.51s</span>
+              </div>
+              <span class="drawer-row-sub mono">10 comps · JIT 86ms · 1 body</span>
+            </div>
+          </section>
+
+          <section class="drawer-sec">
+            <div class="drawer-sec-head">
+              <span>FILES</span>
+              <span class="mono">4</span>
+            </div>
+            <button type="button" class="drawer-file" data-open-file="main">
+              <span class="file-tag mono">PY</span>
+              <span class="mono">main.py</span>
+              <span class="file-sz mono">3.6 KB</span>
+            </button>
+            <button type="button" class="drawer-file is-active" data-open-file="schematic">
+              <span class="file-tag file-tag-sch mono">SCH</span>
+              <span class="mono">db_schematic.py</span>
+              <span class="file-sz mono">1.4 KB</span>
+            </button>
+            <button type="button" class="drawer-file" data-open-tab="artifacts">
+              <span class="file-tag file-tag-muted mono">PNG</span>
+              <span class="mono">trajectory_3d.png</span>
+              <span class="file-sz mono">228 KB</span>
+            </button>
+            <button type="button" class="drawer-file" data-open-tab="verify">
+              <span class="file-tag file-tag-ok mono">JSON</span>
+              <span class="mono">verification.json</span>
+              <span class="file-sz mono">1.0 KB</span>
+            </button>
+          </section>
+
+          <section class="drawer-sec">
+            <div class="drawer-sec-head">
+              <span>KNOWLEDGE &amp; SKILLS</span>
+              <span class="mono">v0.21.1</span>
+            </div>
+            <div class="drawer-row">
+              <span class="drawer-row-main">Elodin Runtime Knowledge Base</span>
+              <span class="drawer-row-sub">Source-verified ECS, nox &amp; schematics</span>
+            </div>
+            <div class="drawer-row">
+              <span class="drawer-row-main">AWM Verified Workflows</span>
+              <span class="drawer-row-sub">Regression-gated orbital &amp; GNC skills</span>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- Main Resizable Split: Left Natural Chat + Right Engineering Stage -->
+      <div class="split-root" id="split-root">
+        <!-- LEFT CENTERPIECE: TRUE CONVERSATIONAL CHAT (Option A ergonomics) -->
+        <section class="chat-col" id="chat-col" aria-label="Conversation with Elodin Foundry">
+          <div class="chat-top" id="chat-top">
+            <div class="chat-top-meta">
+              <span class="chat-title" id="chat-title">Three-Body Choreography</span>
+              <span class="chat-sub mono" id="chat-sub">2 turns · 0.71s</span>
+            </div>
+            <button type="button" class="btn-quiet" id="btn-new-thread">+ New thread</button>
+          </div>
+
+          <!-- First-Time Empty Welcome (Option A calm centered experience, Elodin warm graphite + bone) -->
+          <div class="welcome-stage" id="welcome-stage" hidden>
+            <div class="welcome-inner">
+              <div class="welcome-emblem" aria-hidden="true"></div>
+              <h1 class="welcome-title">What do you want to simulate?</h1>
+              <p class="welcome-copy">
+                Describe an orbit, flight maneuver, vehicle, or control loop in plain language. Elodin Foundry writes the physics, runs it natively, plots telemetry, and independently verifies invariants.
+              </p>
+
+              <div class="starter-grid">
+                <button type="button" class="starter-card" data-start-scene="3body">
+                  <span class="starter-title">3-Body Figure-Eight Choreography</span>
+                  <span class="starter-desc">Simulate three equal masses on a Chenciner-Montgomery periodic orbit and verify momentum conservation.</span>
+                </button>
+                <button type="button" class="starter-card" data-start-scene="leo">
+                  <span class="starter-title">500 km LEO Orbit &amp; Energy Audit</span>
+                  <span class="starter-desc">10 kg satellite at 51.6° inclination for one full revolution; verify eccentricity &lt; 0.01 and drift &lt; 0.1%.</span>
+                </button>
+                <button type="button" class="starter-card" data-start-scene="leo">
+                  <span class="starter-title">Quadrotor PID Altitude Step</span>
+                  <span class="starter-desc">1.5 kg drone climbing from 0 to 10 m with PID control; quantify overshoot and settling time.</span>
+                </button>
+                <button type="button" class="starter-card" data-start-scene="3body">
+                  <span class="starter-title">Sounding Rocket Drag Sweep</span>
+                  <span class="starter-desc">Sweep Cd across [0.1, 0.3, 0.5, 0.8] and compare apogee sensitivity across runs.</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Chat Thread -->
+          <div class="chat-scroll" id="chat-scroll">
+            <div class="chat-stream" id="chat-stream"></div>
+          </div>
+
+          <!-- Sleek Bottom Composer (Provider/Model/Cap tucked into 1 quiet pill) -->
+          <div class="composer-wrap">
+            <div class="composer-box">
+              <div class="composer-ctx-row" id="composer-ctx-row"></div>
+              <textarea
+                id="composer-input"
+                rows="2"
+                placeholder="Ask Elodin Foundry to build a simulation, modify physics, sweep parameters, or explain telemetry..."
+                aria-label="Message Elodin Foundry"
+              ></textarea>
+
+              <div class="composer-bar">
+                <div class="composer-left-tools">
+                  <div class="popover-wrap">
+                    <button type="button" class="composer-chip" id="btn-model-menu" aria-expanded="false">
+                      <span class="chip-dot"></span>
+                      <span class="mono" id="chip-model-name">gpt-6-luna</span>
+                      <span class="chip-muted mono" id="chip-cap-val">· $0.25</span>
+                      <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                        <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                      </svg>
+                    </button>
+
+                    <!-- Clean Model / Provider / Custom / Budget Popover -->
+                    <div class="model-popover" id="model-popover" hidden>
+                      <div class="pop-title">Runtime Model &amp; Spending Guardrail</div>
+                      <label class="pop-field">
+                        <span>Provider</span>
+                        <select id="pop-provider">
+                          <option value="openai" selected>OpenAI</option>
+                          <option value="gemini">Gemini</option>
+                          <option value="grok">Grok (xAI)</option>
+                          <option value="ollama">Ollama (Local)</option>
+                          <option value="vllm">vLLM</option>
+                        </select>
+                      </label>
+                      <label class="pop-field">
+                        <span>Model Preset</span>
+                        <select id="pop-model">
+                          <option value="gpt-6-luna" selected>gpt-6-luna ($0.10 / $0.50)</option>
+                          <option value="gpt-5.4-nano">gpt-5.4-nano ($0.20 / $1.25)</option>
+                          <option value="gpt-4.1-mini">gpt-4.1-mini ($0.40 / $1.60)</option>
+                          <option value="gpt-6-sol">gpt-6-sol ($2.00 / $10.00)</option>
+                          <option value="gpt-6-astra">gpt-6-astra (Frontier)</option>
+                        </select>
+                      </label>
+                      <label class="pop-field">
+                        <span>Custom Model Override</span>
+                        <input type="text" id="pop-custom" class="mono" placeholder="e.g. qwen3:14b or gemini-2.5-flash">
+                      </label>
+                      <label class="pop-field">
+                        <span>Per-Task Cap (USD)</span>
+                        <input type="number" id="pop-cap" class="mono" value="0.25" step="0.05" min="0.01" max="2.50">
+                      </label>
+                    </div>
+                  </div>
+
+                  <button type="button" class="composer-chip composer-chip-ghost" id="btn-add-ctx">@ Context</button>
+                </div>
+
+                <div class="composer-right-tools">
+                  <span class="kbd-hint mono">⌘↵</span>
+                  <button type="button" class="send-btn" id="btn-send" aria-label="Send message">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M8 12.5V3.5M8 3.5L4 7.5M8 3.5L12 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Subtle 1px Resizable Splitter -->
+        <div class="split-divider" id="split-divider" role="separator" aria-orientation="vertical" aria-label="Resize chat and engineering workbench" tabindex="0"></div>
+
+        <!-- RIGHT WORKBENCH: ELODIN NATIVE 3D + TELEMETRY + SPLIT CODE IDE + VERIFICATION -->
+        <main class="stage-col" id="stage-col" aria-label="Engineering workbench">
+          <div class="stage-bar">
+            <div class="stage-tabs" role="tablist" aria-label="Workbench views">
+              <button type="button" role="tab" class="stage-tab is-active" data-tab="viewport" aria-selected="true">Viewport</button>
+              <button type="button" role="tab" class="stage-tab" data-tab="split" aria-selected="false">Split 3D + Code</button>
+              <button type="button" role="tab" class="stage-tab" data-tab="code" aria-selected="false">Code</button>
+              <button type="button" role="tab" class="stage-tab" data-tab="verify" aria-selected="false">
+                Verify <span class="tab-pass mono">4/4</span>
+              </button>
+              <button type="button" role="tab" class="stage-tab" data-tab="artifacts" aria-selected="false">Artifacts</button>
+            </div>
+
+            <div class="stage-right">
+              <span class="stage-stats mono" id="stage-stats">18 streams · 3 bodies · 0.71s</span>
+              <button type="button" class="btn-quiet mono" id="btn-capture-metal">Capture Metal 3D</button>
+            </div>
+          </div>
+
+          <div class="stage-content">
+            <!-- TAB 1: VIEWPORT + SYNCED TELEMETRY -->
+            <section class="tab-view is-active" data-view="viewport">
+              <div class="vp-pane">
+                <canvas id="canvas-main" aria-label="Interactive 3D simulation viewport"></canvas>
+
+                <div class="hud-tl mono">
+                  <span class="hud-badge" id="hud-name">FIGURE_EIGHT_3BODY</span>
+                  <span class="hud-sub" id="hud-meta">REF GRID · SPAN 1.784 · JIT 142ms</span>
+                </div>
+
+                <div class="hud-tr">
+                  <button type="button" class="hud-btn mono" id="btn-reset-view">Reset View</button>
+                  <button type="button" class="hud-btn mono" id="btn-toggle-grid">Grid</button>
+                </div>
+
+                <div class="hud-bottom">
+                  <div class="entity-row" id="entity-row"></div>
+                  <div class="scrubber-row">
+                    <button type="button" class="hud-btn mono" id="btn-play">Play</button>
+                    <input type="range" id="scrubber" min="0" max="1000" value="720" aria-label="Timeline scrubber">
+                    <span class="scrub-val mono" id="scrub-val">t = 5.76 s</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="telem-pane">
+                <div class="telem-head">
+                  <div class="telem-head-left">
+                    <span class="telem-label">Telemetry Signals</span>
+                    <select id="signal-select" class="signal-select mono" aria-label="Select signal component"></select>
+                  </div>
+                  <div class="telem-readouts mono" id="telem-readouts"></div>
+                </div>
+                <div class="telem-svg-wrap">
+                  <svg id="telem-svg" viewBox="0 0 760 200" preserveAspectRatio="none" role="img" aria-label="Synchronized telemetry chart"></svg>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB 2: SPLIT 3D + CODE (Power-User IDE Mode) -->
+            <section class="tab-view" data-view="split">
+              <div class="split-ide-top">
+                <canvas id="canvas-split" aria-label="Live 3D trajectory preview"></canvas>
+                <div class="hud-tl mono">
+                  <span class="hud-badge" id="split-hud-name">LIVE 3D PREVIEW</span>
+                  <span class="hud-sub" id="split-hud-meta">10 streams · 1 body · 0.51s</span>
+                </div>
+                <div class="hud-tr">
+                  <button type="button" class="hud-btn mono" data-jump-tab="viewport">Expand 3D</button>
+                </div>
+              </div>
+              <div class="split-ide-bottom">
+                <div class="editor-bar">
+                  <div class="editor-crumb">
+                    <span class="kind-pill mono" id="split-kind">PY</span>
+                    <span class="mono" id="split-path">main.py</span>
+                  </div>
+                  <div class="editor-actions">
+                    <button type="button" class="btn-quiet mono" id="btn-split-switch-file">db_schematic.py</button>
+                    <button type="button" class="btn-bone-sm">Run Simulation</button>
+                  </div>
+                </div>
+                <div class="code-view mono" id="split-code"></div>
+              </div>
+            </section>
+
+            <!-- TAB 3: FULL MULTI-FILE CODE & SCHEMATIC IDE -->
+            <section class="tab-view" data-view="code">
+              <div class="ide-grid">
+                <!-- Recursive Workspace Folder Explorer -->
+                <div class="ide-tree" id="ide-tree">
+                  <div class="ide-explorer-top">
+                    <span class="ide-sec-label mono" id="ide-root-folder">THREE_BODY_DEMO</span>
+                    <button type="button" class="ide-mini-btn" id="btn-new-file" title="New file in workspace">+ File</button>
+                  </div>
+                  <div class="ide-filter-wrap">
+                    <input type="text" id="ide-file-filter" class="ide-filter mono" placeholder="Filter files..." aria-label="Filter workspace files">
+                  </div>
+                  <div class="ide-tree-scroll" id="ide-folder-tree"></div>
+
+                  <div class="ide-cp-box">
+                    <div class="ide-sec-label mono" style="padding:0 6px 5px;">CHECKPOINTS</div>
+                    <div class="ide-list">
+                      <button type="button" class="ide-item">
+                        <span class="mono">cp_7bd8cee5</span>
+                        <span class="ide-tag mono">AUTO</span>
+                      </button>
+                      <button type="button" class="ide-item">
+                        <span class="mono">cp_2a91f00c</span>
+                        <span class="ide-tag mono">INIT</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Multi-Tab Editor Column -->
+                <div class="ide-main">
+                  <!-- Open File Tabs Bar -->
+                  <div class="ide-tabs-strip">
+                    <div class="ide-open-tabs" id="ide-open-tabs" role="tablist" aria-label="Open files"></div>
+                    <div class="ide-strip-actions">
+                      <button type="button" class="ide-tool-btn" id="btn-toggle-dual-code" title="Toggle side-by-side split editor" aria-pressed="false">
+                        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <rect x="1.5" y="2.5" width="13" height="11" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+                          <line x1="8" y1="2.5" x2="8" y2="13.5" stroke="currentColor" stroke-width="1.2"/>
+                        </svg>
+                        <span>Split</span>
+                      </button>
+                      <button type="button" class="btn-quiet mono" id="btn-revert-file">Revert</button>
+                      <button type="button" class="btn-bone-sm" id="btn-save-file">Save</button>
+                    </div>
+                  </div>
+
+                  <!-- Breadcrumb Subbar -->
+                  <div class="ide-breadcrumb mono" id="ide-breadcrumb"></div>
+
+                  <!-- Single or Side-by-Side Editor Panes -->
+                  <div class="ide-editors-split" id="ide-editors-split">
+                    <div class="ide-editor-pane">
+                      <div class="code-view mono" id="full-code"></div>
+                    </div>
+                    <div class="ide-editor-pane ide-editor-secondary" id="ide-secondary-pane" hidden>
+                      <div class="ide-secondary-bar mono">
+                        <span id="secondary-file-label">db_schematic.py</span>
+                        <button type="button" class="ide-close-sec" id="btn-close-dual" aria-label="Close split editor">×</button>
+                      </div>
+                      <div class="code-view mono" id="secondary-code"></div>
+                    </div>
+                  </div>
+
+                  <!-- Subtle IDE Status Footer -->
+                  <div class="ide-statusbar mono">
+                    <span id="ide-status-left">Python (Schematic) · UTF-8 · 29 lines</span>
+                    <span id="ide-status-right">Ln 11, Col 42 · Saved</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB 4: VERIFICATION EVIDENCE & CONTRACT (Zero horizontal scroll!) -->
+            <section class="tab-view" data-view="verify">
+              <div class="verify-page">
+                <div class="verify-summary-card">
+                  <div class="verify-top-row">
+                    <div class="verify-seal-group">
+                      <span class="verify-pill mono">VERIFIED · PASS 4/4</span>
+                      <span class="verify-sha mono" id="verify-sha">sha256:adef25d0b4e9</span>
+                    </div>
+                    <span class="verify-model mono" id="verify-model">task_c1f85bc3dd · openai / gpt-6-luna</span>
+                  </div>
+                  <div class="kpi-strip" id="kpi-strip"></div>
+                </div>
+
+                <div class="checks-heading mono">INDEPENDENT PHYSICS &amp; NUMERICAL CHECKS</div>
+                <div class="checks-list" id="checks-list"></div>
+              </div>
+            </section>
+
+            <!-- TAB 5: ARTIFACTS GALLERY -->
+            <section class="tab-view" data-view="artifacts">
+              <div class="artifacts-grid" id="artifacts-grid"></div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script src="./final_hybrid.js"></script>
+</body>
+</html>
