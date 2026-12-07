@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.700
+Meet Elodin Foundry. An autonomous aerospace workbench built on Elodin's native 6DoF engine.
+
+2
+00:00:05.700 --> 00:00:09.600
+Start with a plain-English ask. Type what you want like a human engineer without boilerplate schemas.
+
+3
+00:00:09.600 --> 00:00:16.600
+Live code, native physics, SHA-256 proof. Compiles native physics and lands the craft at 0.80 m/s in 12 seconds.
+
+4
+00:00:16.600 --> 00:00:23.000
+Auditable code and cryptographic proof. Every claim is verified independently against the recorded database alongside main.py.
+
+5
+00:00:23.000 --> 00:00:33.050
+Iterate naturally in the same thread. A four-point thrust sweep runs four Elodin flights in parallel and plots fuel margin.
+
+6
+00:00:33.050 --> 00:00:38.450
+Live 3D orbits and 30 verified cases. Every recorded run scrubs and rotates live in the browser.
+
+7
+00:00:38.450 --> 00:00:44.750
+Zero-peeking Kalman GNC and auto-tuning. Static audits prove filters never read hidden truth while closed-loop optimizers tune PID gains.
+
+8
+00:00:44.750 --> 00:00:51.150
+Or drive Elodin right inside ChatGPT. One local bridge turns ChatGPT Web into a zero-API-cost aerospace copilot.
+
+9
+00:00:51.150 --> 00:00:59.800
+Real Elodin tool calls under the hood. Rebuilt a dual-channel HCW ellipse cutting fuel 69% and abort lag to 0.9s.
+
+10
+00:00:59.800 --> 00:01:06.500
+Live orbital geometry inside ChatGPT. Interactive mission plots stay strictly outside the 15-meter keep-out sphere.
+
+11
+00:01:06.500 --> 00:01:11.950
+Shared workspace with Foundry Mission Control. Simulations ChatGPT writes land straight in your local Foundry UI.
+
+12
+00:01:11.950 --> 00:01:19.600
+Why this beats generic computer use. Foundry compiles causal code graphs, runs 11 pre-tick-0 guards, and tunes sweeps at zero token cost.
+
+13
+00:01:19.600 --> 00:01:26.800
+ElodinBench v2: +58 points, zero cheats. Lifts a low-cost model from 25.0% to 83.3% while 16 anti-cheat tests block 100% of fakes.
+
+14
+00:01:26.800 --> 00:01:30.800
+Zero forks. Native 120 FPS Metal. Every simulation opens directly in unmodified Elodin Editor on Apple Metal.
+
+15
+00:01:30.800 --> 00:01:34.800
+From casual chat to flight-grade proof. Reproducible code, SHA-256 verification contracts, plots, and 3D Metal replays.
+
+16
+00:01:34.800 --> 00:01:41.430
+Launch locally in one command with ./launch_workbench.sh or pair side-by-side with ./launch_chatgpt_bridge.sh.
