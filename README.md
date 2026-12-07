@@ -8,9 +8,9 @@ Foundry moves that domain intelligence out of fragile prompts and into determini
 
 ## Demo Video and Live Interface
 
-[![Elodin Foundry Launch Demo (1080p, 1:41)](docs/showcase/media/demo_poster.png)](https://github.com/raaaaaif/ElodinFoundry/releases/download/v5.1.0/elodin_foundry_launch_demo_1080p.mp4)
+[![Watch Elodin Foundry Launch Demo (1080p, 1:41)](docs/showcase/media/demo_poster.png)](https://raaaaaif.github.io/ElodinFoundry/)
 
-Watch the full 1080p launch walkthrough (live 2-turn Foundry execution from an empty workspace, live 3D orbits, real ChatGPT Web MCP session with interactive orbital geometry, ElodinBench v2 results, and 120 FPS native Apple Metal captures): [elodin_foundry_launch_demo_1080p.mp4](https://github.com/raaaaaif/ElodinFoundry/releases/download/v5.1.0/elodin_foundry_launch_demo_1080p.mp4)
+[Watch the full uncompressed 1080p launch walkthrough in your browser](https://raaaaaif.github.io/ElodinFoundry/) (live 2-turn Foundry execution from an empty workspace, live 3D orbits, real ChatGPT Web MCP session with interactive orbital geometry, ElodinBench v2 results, and 120 FPS native Apple Metal captures), or grab the raw MP4 directly from the [v5.1.0 release](https://github.com/raaaaaif/ElodinFoundry/releases/download/v5.1.0/elodin_foundry_launch_demo_1080p.mp4).
 
 | Apollo Powered Descent (Viewport + Synced Signals) | Isolated Kalman Filter (SHA-256 Verification) |
 |---|---|
