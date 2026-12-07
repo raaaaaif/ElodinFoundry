@@ -33,6 +33,12 @@ Foundry runs directly against official upstream `elodin` and `elodin-db` v0.21.1
 
 ElodinBench v2 contains 48 deterministic engineering tasks (18 dev, 18 v1 held-out, and 12 sealed `held_out_v2_frontier` tasks covering Martian variable-mass EDL, isolated Kalman GNC, Euler flips, N-body divergence, constrained PID optimization, 16-trial Monte Carlo dispersion, 2-turn refinement, inverse system identification, multi-file debugging, infeasible-spec abstention, stealth `.kdl` prompt injection, and Titan atmospheric drops). Every trial is graded deterministically against recorded `elodin-db` telemetry and physical bounds, never by LLM self-grading.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/showcase/media/elodinbench_v2_dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/showcase/media/elodinbench_v2_light.png">
+  <img alt="ElodinBench v2 benchmark results, Pareto frontier, per-task matrix, and anti-cheat integrity summary" src="docs/showcase/media/elodinbench_v2_dark.png">
+</picture>
+
 | Condition | Split | Model | Pass Rate | False-Ready Rate | Cost / Success |
 |---|---|---|---:|---:|---:|
 | Generic coding shell (`B_v5_generic_frontier_cheap`) | Sealed Frontier-Hard (12 tasks) | `gpt-6-luna` | 25.0% (3/12) | 25.0% | $0.00905 |
